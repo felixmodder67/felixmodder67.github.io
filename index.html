@@ -190,11 +190,11 @@ $('page').addEventListener('click', e => {
   const href = a.href;
   let left = 0, timer;
   counted.add(href);
-  // bibilangin lang kung nakaalis sa website at 4 seconds pataas bago bumalik
+  // bibilangin lang kung nakaalis sa website at 9 seconds pataas bago bumalik
   const stop = () => { clearTimeout(timer); clearTimeout(giveUp); document.removeEventListener('visibilitychange', watch); };
   const watch = () => {
-    if (document.hidden) { left = Date.now(); timer = setTimeout(() => { stop(); count('hit'); }, 4000); }
-    else if (left) { stop(); if (Date.now() - left >= 4000) count('hit'); else counted.delete(href); }
+    if (document.hidden) { left = Date.now(); timer = setTimeout(() => { stop(); count('hit'); }, 9000); }
+    else if (left) { stop(); if (Date.now() - left >= 9000) count('hit'); else counted.delete(href); }
   };
   // hindi nagbukas ang link: huwag bilangin
   const giveUp = setTimeout(() => { if (!left) { stop(); counted.delete(href); } }, 5000);
