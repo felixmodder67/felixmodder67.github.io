@@ -38,6 +38,12 @@ const $ = id => document.getElementById(id);
 const make = t => document.createElement(t);
 const say = t => $('msg').textContent = t;
 let mods = [], sha, saved = {};
+let old = new WeakMap();
+const urls = m => (m.links ?? (m.link ? [{url: m.link}] : [])).map(l => [(l.label || '').trim(), (l.url || '').trim()]).filter(l => l[1]);
+const released = m => !m.upcoming && urls(m).length > 0;
+const snap = m => ({out: released(m), sig: JSON.stringify([m.name, m.desc, (m.features || []).map(f => f.trim()).filter(Boolean), urls(m), m.video || '', m.img || '', !!m.upcoming])});
+const remember = () => old = new WeakMap(mods.map(m => [m, snap(m)]));
+const day = t => new Date(t).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
 let site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png'}, siteSha, logo;
 const titles = {name:'Website name', title:'Big title', credit:'Line under the title', about:'Description', heading:'Mods section title', requirements:'Requirements', footer:'Bottom text'};
 try { saved = JSON.parse(localStorage.getItem('flx') || '{}'); } catch {}
@@ -82,10 +88,12 @@ function draw(open) {
   $('items').textContent = '';
   mods.forEach((m, i) => {
     const d = make('details'), s = make('summary');
-    d.open = i === open; s.textContent = m.name || 'New mod'; d.append(s);
+    d.open = i === open; s.textContent = (m.name || 'New mod') + (m.updated ? ` (edited ${day(m.updated)})` : m.added ? ` (uploaded ${day(m.added)})` : ''); d.append(s);
     const field = (title, el, on) => { const l = make('label'); l.textContent = title; el.oninput = on; l.append(el); d.append(l); };
     const text = (title, k) => { const el = make('input'); el.value = m[k] || ''; field(title, el, () => m[k] = el.value); };
     text('Name', 'name'); text('Short description', 'desc');
+    const soon = make('input'); soon.type = 'checkbox'; soon.checked = !!m.upcoming;
+    field('Upcoming (not finished yet) ', soon, () => m.upcoming = soon.checked);
     const area = make('textarea'); area.rows = 5; area.value = (m.features || []).join('\n');
     field('Features (one per line)', area, () => m.features = area.value.split('\n'));
     m.links ??= m.link ? [{label:'', url:m.link}] : [];
@@ -121,6 +129,8 @@ $('go').onclick = async () => {
     if (!repo.permissions?.push) throw new Error('This token cannot edit this website.');
     const file = await gh('/contents/mods.json');
     mods = JSON.parse(fromB64(file.content)); sha = file.sha;
+    for (const m of mods) { const t = m.img?.match(/-(\d{13})\./)?.[1]; if (!m.added && t) m.added = new Date(+t).toISOString(); }
+    remember();
     try {
       const f = await gh('/contents/site.json');
       Object.assign(site, JSON.parse(fromB64(f.content))); siteSha = f.sha;
@@ -153,9 +163,13 @@ $('save').onclick = async () => {
         await gh(`/contents/${name}`, {message: `Add ${name}`, content: m.photo});
         m.img = name; delete m.photo;
       }
+      const o = old.get(m), now = new Date().toISOString();
+      if (!o) m.added ??= now;
+      else if (!o.out && released(m)) { m.added = now; delete m.updated; }
+      else if (o.sig !== snap(m).sig) m.updated = now;
     }
     const r = await gh('/contents/mods.json', {message: 'Update mods', content: toB64(JSON.stringify(mods, null, 1)), sha});
-    sha = r.content.sha;
+    sha = r.content.sha; remember(); draw();
     if (logo) {
       const name = `logo-${Date.now()}.png`;
       await gh(`/contents/${name}`, {message: `Add ${name}`, content: logo});

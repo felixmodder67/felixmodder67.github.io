@@ -28,6 +28,7 @@ input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);bor
 .card div:last-child{padding:12px 14px}
 .card h3{margin:0 0 4px}
 .card p{margin:0;color:var(--mute)}
+.card .date,#page .date{color:var(--mute);font-size:.85rem;margin-top:6px}
 .cover{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;color:#fff;font-size:1.5rem;background:linear-gradient(115deg,#0050b0 62%,#fff 62% 72%,#0060f0 72%)}
 img.cover{display:block;width:100%;height:auto;padding:0;object-fit:cover}
 #page .cover{border-radius:10px;font-size:2rem}
@@ -74,9 +75,12 @@ a.btn{animation:glow 2.4s infinite}
 <p data-t="about">Police work, jeepney routes, zombies and more, made by FelixModder.</p>
 </div></section>
 <main>
-<h2 id="mods" data-t="heading">All mods</h2>
 <input id="q" type="search" placeholder="Search mods" aria-label="Search mods">
+<section id="newBox" hidden><h2>New Mods</h2><div class="grid" id="newList"></div></section>
+<h2 id="mods" data-t="heading">All mods</h2>
 <div class="grid" id="list"></div>
+<h2>Upcoming Mods</h2>
+<div class="grid" id="soonList"></div>
 </main>
 </div>
 <main id="page" hidden></main>
@@ -105,13 +109,28 @@ for (let i = 0; i < 35; i++) {
   f.style.cssText = `left:${Math.random()*100}%;animation-duration:${4+Math.random()*5}s;animation-delay:-${Math.random()*9}s;scale:${.5+Math.random()}`;
   document.querySelector('.hero').append(f);
 }
+const NEW_DAYS = 14; // ilang araw mananatili sa New Mods
+const isUp = m => String(m.upcoming) === 'true' || !(m.links?.some(l => l.url) || m.link);
+const stamp = m => Date.parse(m.added) || Number(m.img?.match(/-(\d{13})\./)?.[1]) || 0;
+const day = t => new Date(t).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+const dates = m => {
+  const a = stamp(m), u = Date.parse(m.updated);
+  return [a && `${isUp(m) ? 'Added' : 'Uploaded'} ${day(a)}`, u && `Updated ${day(u)}`].filter(Boolean).join('<br>');
+};
+const card = m => `<a class="card" href="#${m.id}">${cover(m)}<div><h3>${m.name}</h3><p>${m.desc}</p><p class="date">${dates(m)}</p></div></a>`;
 function list(){
   const q = $('q').value.trim().toLowerCase();
-  $('list').innerHTML = mods.filter(m => m.name.toLowerCase().includes(q)).map(m =>
-    `<a class="card" href="#${m.id}">${cover(m)}<div><h3>${m.name}</h3><p>${m.desc}</p></div></a>`).join('') || '<p>No mod matches that name.</p>';
+  const found = mods.filter(m => m.name.toLowerCase().includes(q)).sort((a, b) => stamp(b) - stamp(a));
+  const out = found.filter(m => !isUp(m)), fresh = out.filter(m => Date.now() - stamp(m) < NEW_DAYS * 864e5);
+  const none = text => `<p>${q ? 'No mod matches that name.' : text}</p>`;
+  $('newBox').hidden = !fresh.length;
+  $('newList').innerHTML = fresh.map(card).join('');
+  $('list').innerHTML = out.map(card).join('') || none('No mods yet.');
+  $('soonList').innerHTML = found.filter(isUp).map(card).join('') || none('No upcoming mods yet.');
   document.querySelectorAll('.card').forEach(c => seen.observe(c));
 }
 function downloads(m){
+  if (isUp(m)) return '<span class="btn soon">Download coming soon</span>';
   const links = (m.links?.length ? m.links : [{url: m.link}]).filter(l => l.url);
   return links.length ? `<div class="dl">${links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label || 'Download on ModsFire'}</a>`).join('')}</div>` : '<span class="btn soon">Download coming soon</span>';
 }
@@ -124,7 +143,7 @@ function route(){
   const h = location.hash.slice(1), m = mods.find(x => x.id === h);
   $('home').hidden = !!m; $('page').hidden = !m;
   document.title = m ? m.name + ' | ' + site.name : site.name;
-  if (m) $('page').innerHTML = `<p><a href="#mods">Back to all mods</a></p>${cover(m)}<h1>${m.name}</h1><p>${m.desc}</p>` +
+  if (m) $('page').innerHTML = `<p><a href="#mods">Back to all mods</a></p>${cover(m)}<h1>${m.name}</h1><p>${m.desc}</p><p class="date">${dates(m)}</p>` +
     downloads(m) +
     ` <a class="btn yt" href="${m.video || 'https://youtube.com/@felixmodder67'}" target="_blank" rel="noopener">Watch The Video Showcase</a>` +
     `<h2>Features</h2><ul>${m.features.map(f => `<li>${f}</li>`).join('')}</ul><h2>Requirements</h2><p data-t="requirements"></p>`;
@@ -134,13 +153,13 @@ function route(){
 }
 $('q').addEventListener('input', list);
 addEventListener('hashchange', route);
-list(); route();
+route();
 fetch('site.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(d => { Object.assign(site, d); route(); }).catch(() => {});
 const clean = v => Array.isArray(v) ? v.map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k, clean(x)])) : String(v ?? '').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 fetch('mods.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
   mods = data.map(m => Object.fromEntries(Object.entries(m).map(([k,v]) => [k, clean(v)])));
   list(); route();
-}).catch(() => {});
+}).catch(() => { list(); route(); });
 </script>
 </body>
 </html>
