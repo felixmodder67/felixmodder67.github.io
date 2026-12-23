@@ -219,5 +219,25 @@
    }
   ],
   "added": "2026-12-23T04:07:44.106Z"
+ },
+ {
+  "id": "disableganggtasaflx-v1-1-0",
+  "name": "DisableGangGtaSaFLX v1.1.0",
+  "desc": "REMOVE OR DISABLE GANG SPAWN ON GTA SA",
+  "features": [
+   "✅NO MORE GANGS ON STREET",
+   "✅YOU CAN STILL SPAWN GANG USING CHEATS",
+   "✅SUPPORT ALL ANDROID"
+  ],
+  "link": "https://modsfire.com/tyZo3RY2rouWVue",
+  "video": "",
+  "img": "disableganggtasaflx-v1-1-0-1797998984132.jpg",
+  "links": [
+   {
+    "label": "PLUGIN",
+    "url": "https://modsfire.com/tyZo3RY2rouWVue"
+   }
+  ],
+  "added": "2026-12-23T04:09:46.680Z"
  }
 ]
