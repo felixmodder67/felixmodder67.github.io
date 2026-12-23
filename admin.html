@@ -44,8 +44,8 @@ const released = m => !m.upcoming && urls(m).length > 0;
 const snap = m => ({out: released(m), sig: JSON.stringify([m.name, m.desc, (m.features || []).map(f => f.trim()).filter(Boolean), urls(m), m.video || '', m.img || '', !!m.upcoming])});
 const remember = () => old = new WeakMap(mods.map(m => [m, snap(m)]));
 const day = t => new Date(t).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
-let site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png'}, siteSha, logo, qr;
-const titles = {name:'Website name', title:'Big title', credit:'Line under the title', about:'Description', heading:'Mods section title', requirements:'Requirements', footer:'Bottom text', paypal:'PayPal.me link'};
+let site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png', dlbase:'855'}, siteSha, logo, qr;
+const titles = {name:'Website name', title:'Big title', credit:'Line under the title', about:'Description', heading:'Mods section title', requirements:'Requirements', footer:'Bottom text', paypal:'PayPal.me link', dlbase:'Starting download count'};
 try { saved = JSON.parse(localStorage.getItem('flx') || '{}'); } catch {}
 const host = location.hostname;
 const folder = location.pathname.split('/').find(p => p && p !== 'admin' && !p.endsWith('.html'));
