@@ -80,6 +80,8 @@ dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24p
 .hero #total{display:inline-block;margin:6px 0 0;padding:8px 18px;border-radius:6px;background:#fff;color:var(--deep);font-weight:600}
 .hero #total[hidden]{display:none}
 #total b{font:italic 800 1.8rem/1.2 Saira,'Arial Narrow',sans-serif;margin-right:10px}
+.tag{display:inline-block;margin:0;padding:6px 14px;border-radius:6px;background:var(--deep);color:#fff}
+.sec{margin:24px 0 0;padding:8px 14px;border-radius:6px;background:var(--deep);color:#fff}
 </style>
 </head>
 <body>
@@ -103,7 +105,7 @@ dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24p
 <input id="q" type="search" placeholder="Search mods" aria-label="Search mods">
 <section id="newBox" hidden><h2>New Mods</h2><div class="grid" id="newList"></div></section>
 <h2 id="mods" data-t="heading">All mods</h2>
-<div class="grid" id="list"></div>
+<div id="list"></div>
 <h2>Upcoming Mods</h2>
 <div class="grid" id="soonList"></div>
 </main>
@@ -140,6 +142,8 @@ for (let i = 0; i < 35; i++) {
   f.style.cssText = `left:${Math.random()*100}%;animation-duration:${4+Math.random()*5}s;animation-delay:-${Math.random()*9}s;scale:${.5+Math.random()}`;
   document.querySelector('.hero').append(f);
 }
+const CATS = ['MODPACK', 'PLUGIN', 'CLEO']; // mga section ng mods
+const catOf = m => CATS.includes(m.cat) ? m.cat : 'PLUGIN';
 const NEW_DAYS = 14; // ilang araw mananatili sa New Mods
 const isUp = m => String(m.upcoming) === 'true' || !(m.links?.some(l => l.url) || m.link);
 const stamp = m => Date.parse(m.added) || Number(m.img?.match(/-(\d{13})\./)?.[1]) || 0;
@@ -156,7 +160,7 @@ function list(){
   const none = text => `<p>${q ? 'No mod matches that name.' : text}</p>`;
   $('newBox').hidden = !fresh.length;
   $('newList').innerHTML = fresh.map(card).join('');
-  $('list').innerHTML = out.map(card).join('') || none('No mods yet.');
+  $('list').innerHTML = CATS.map(c => `<h2 class="sec">${c}</h2><div class="grid">${out.filter(m => catOf(m) === c).map(card).join('') || none(`No ${c} mods yet.`)}</div>`).join('');
   $('soonList').innerHTML = found.filter(isUp).map(card).join('') || none('No upcoming mods yet.');
   document.querySelectorAll('.card').forEach(c => seen.observe(c));
 }
@@ -215,7 +219,7 @@ function route(){
   const h = location.hash.slice(1), m = mods.find(x => x.id === h);
   $('home').hidden = !!m; $('page').hidden = !m;
   document.title = m ? m.name + ' | ' + site.name : site.name;
-  if (m) $('page').innerHTML = `<p><a href="#mods">Back to all mods</a></p>${cover(m)}<h1>${m.name}</h1><p>${m.desc}</p><p class="date">${dates(m)}</p>` +
+  if (m) $('page').innerHTML = `<p><a href="#mods">Back to all mods</a></p>${cover(m)}<h1>${m.name}</h1><p class="tag">Category: <b>${catOf(m)}</b></p><p>${m.desc}</p><p class="date">${dates(m)}</p>` +
     downloads(m) + video(m) +
     `<h2>Features</h2><ul>${m.features.map(f => `<li>${f}</li>`).join('')}</ul><h2>Requirements</h2><p data-t="requirements"></p>`;
   paint();

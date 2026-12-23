@@ -56,7 +56,8 @@
    }
   ],
   "added": "2026-12-23T02:31:13.919Z",
-  "updated": "2026-12-23T07:48:00.624Z"
+  "updated": "2026-12-23T07:48:00.624Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "policeexteafunctionflx-v1-1-0",
@@ -81,7 +82,8 @@
     "url": "https://modsfire.com/rut3X509N55Vp8e"
    }
   ],
-  "added": "2026-12-23T02:31:17.318Z"
+  "added": "2026-12-23T02:31:17.318Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "ultratrafficflx-v1-1-0",
@@ -103,7 +105,8 @@
     "url": "https://modsfire.com/4suUsgww922yd3W"
    }
   ],
-  "added": "2026-12-23T02:47:16.475Z"
+  "added": "2026-12-23T02:47:16.475Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "lspdfr-v7-low-poly",
@@ -156,7 +159,8 @@
     "url": "https://play.google.com/store/apps/details?id=tcnet.is64bitos"
    }
   ],
-  "added": "2026-12-23T02:51:42.682Z"
+  "added": "2026-12-23T02:51:42.682Z",
+  "cat": "MODPACK"
  },
  {
   "id": "aircraftcontrolflx-v1-1-0",
@@ -178,7 +182,8 @@
     "url": "https://modsfire.com/exKHqLDrY1mTFl8"
    }
   ],
-  "added": "2026-12-23T03:01:45.494Z"
+  "added": "2026-12-23T03:01:45.494Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "superflashgtasaflx-v1-1-0",
@@ -200,7 +205,8 @@
     "url": "https://modsfire.com/HVWoOUjbI693i8v"
    }
   ],
-  "added": "2026-12-23T04:05:19.619Z"
+  "added": "2026-12-23T04:05:19.619Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "realisticdamgegtasaflx-v1-1-0",
@@ -219,7 +225,8 @@
     "url": "https://modsfire.com/bB9AKo3xr2vqPOX"
    }
   ],
-  "added": "2026-12-23T04:07:44.106Z"
+  "added": "2026-12-23T04:07:44.106Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "disableganggtasaflx-v1-1-0",
@@ -239,7 +246,8 @@
     "url": "https://modsfire.com/tyZo3RY2rouWVue"
    }
   ],
-  "added": "2026-12-23T04:09:46.680Z"
+  "added": "2026-12-23T04:09:46.680Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "armymodflx-v1-1-0",
@@ -253,7 +261,8 @@
   "img": "armymodflx-v1-1-0-1797999088878.jpg",
   "links": [],
   "upcoming": true,
-  "added": "2026-12-23T04:11:31.845Z"
+  "added": "2026-12-23T04:11:31.845Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "survivorzflx-v1-1-0",
@@ -267,7 +276,8 @@
   "img": "survivorzflx-v1-1-0-1797999163630.jpg",
   "links": [],
   "upcoming": true,
-  "added": "2026-12-23T04:12:46.281Z"
+  "added": "2026-12-23T04:12:46.281Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "policechaseflx-v1-1-0",
@@ -281,7 +291,8 @@
   "img": "policechaseflx-v1-1-0-1797999239505.jpg",
   "links": [],
   "upcoming": true,
-  "added": "2026-12-23T04:14:02.373Z"
+  "added": "2026-12-23T04:14:02.373Z",
+  "cat": "PLUGIN"
  },
  {
   "id": "alwaysthunderstormflx-v1-1-0",
@@ -299,6 +310,7 @@
     "url": "https://modsfire.com/GqGR7S410eU6CpP"
    }
   ],
-  "added": "2026-12-23T04:22:42.261Z"
+  "added": "2026-12-23T04:22:42.261Z",
+  "cat": "PLUGIN"
  }
 ]

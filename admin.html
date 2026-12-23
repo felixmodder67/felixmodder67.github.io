@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:640px;padding:20px 16px 60px;font:16px/1.5 system-ui,sans-serif}
 label{display:block;margin:10px 0;font-weight:600}
-input:not([type=checkbox]),textarea{display:block;width:100%;font:inherit;padding:10px;margin-top:4px}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;font:inherit;padding:10px;margin-top:4px}
 details{border:1px solid #8886;border-left:6px solid #0a6ff0;border-radius:8px;padding:12px;margin:10px 0}
 summary{font-weight:600}
 button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:6px;background:#0a6ff0;color:#fff;margin:6px 6px 0 0}
@@ -95,6 +95,9 @@ function draw(open) {
     const field = (title, el, on) => { const l = make('label'); l.textContent = title; el.oninput = on; l.append(el); d.append(l); };
     const text = (title, k) => { const el = make('input'); el.value = m[k] || ''; field(title, el, () => m[k] = el.value); };
     text('Name', 'name'); text('Short description', 'desc');
+    const cat = make('select'); for (const c of ['MODPACK', 'PLUGIN', 'CLEO']) cat.add(new Option(c));
+    cat.value = m.cat || 'PLUGIN';
+    field('Section', cat, () => m.cat = cat.value);
     const soon = make('input'); soon.type = 'checkbox'; soon.checked = !!m.upcoming;
     field('Upcoming (not finished yet) ', soon, () => m.upcoming = soon.checked);
     const area = make('textarea'); area.rows = 5; area.value = (m.features || []).join('\n');
@@ -146,7 +149,7 @@ $('go').onclick = async () => {
     $('login').hidden = true; $('editor').hidden = false; drawSite(); draw(); say('');
   } catch (e) { say(e.message); }
 };
-$('add').onclick = () => { mods.push({id:'', name:'', desc:'', features:[], link:'', video:'', img:''}); draw(mods.length - 1); };
+$('add').onclick = () => { mods.push({cat:'PLUGIN', id:'', name:'', desc:'', features:[], link:'', video:'', img:''}); draw(mods.length - 1); };
 $('out').onclick = () => { localStorage.removeItem('flx'); location.reload(); };
 $('save').onclick = async () => {
   if (mods.some(m => !m.name.trim())) return say('Every mod needs a name.');
