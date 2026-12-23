@@ -103,7 +103,7 @@
  },
  {
   "id": "lspdfr-v7-low-poly",
-  "name": "LSPDFR V7 LOW POLY",
+  "name": "LSPDFR V7 LOW POLY MODPACK",
   "desc": "POLICE MOD,POLICE VEHICLES & SKINS",
   "features": [
    "‎🔹LOW POLY VEHICLES",
@@ -150,6 +150,27 @@
    {
     "label": "📌32&64BIT CHECKER APP",
     "url": "https://play.google.com/store/apps/details?id=tcnet.is64bitos"
+   }
+  ]
+ },
+ {
+  "id": "aircraftcontrolflx-v1-1-0",
+  "name": "AirCraftControlFLX v1.1.0",
+  "desc": "REAL PILOT EXPERIENCE ON GTA SA",
+  "features": [
+   "‎▫️Realistic AirCraft Control",
+   "‎▫️Easy To Handle",
+   "‎▫️Working Both 32bit & 64bit",
+   "‎▫️Working On 2.00 & 2.10 AML",
+   "‎▫️Configuration Menu InGame"
+  ],
+  "link": "https://modsfire.com/exKHqLDrY1mTFl8",
+  "video": "https://youtu.be/oGpbbIRjM5I?si=iR5WTEnRiVQ51IXd",
+  "img": "aircraftcontrolflx-v1-1-0-1797994905494.jpg",
+  "links": [
+   {
+    "label": "PLUGIN",
+    "url": "https://modsfire.com/exKHqLDrY1mTFl8"
    }
   ]
  }
