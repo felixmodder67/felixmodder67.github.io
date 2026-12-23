@@ -31,10 +31,12 @@ a{color:inherit}
 .hero h1{margin:0 0 8px;font-size:clamp(2rem,8vw,3.6rem)}
 main{padding:24px 16px 40px}
 input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:18px 0 36px}
+.grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;margin:10px 0 30px;padding:8px 2px 12px;scroll-padding:0 2px}
+.grid>.card{flex:0 0 min(82%,300px);scroll-snap-align:start}
+.grid>p{flex:1 0 100%}
 .card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .card:hover{border-color:#0a6ff0}
-.card div:last-child{padding:12px 14px}
+.card>div:last-child{padding:12px 14px}
 .card h3{margin:0 0 4px}
 .card p{margin:0;color:var(--mute)}
 .card .date,#page .date{color:var(--mute);font-size:.85rem;margin-top:6px}
@@ -82,6 +84,9 @@ dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24p
 #total b{font:italic 800 1.8rem/1.2 Saira,'Arial Narrow',sans-serif;margin-right:10px}
 .tag{display:inline-block;margin:0;padding:6px 14px;border-radius:6px;background:var(--deep);color:#fff}
 .sec{margin:24px 0 0;padding:8px 14px;border-radius:6px;background:var(--deep);color:#fff}
+.shot{position:relative;overflow:hidden}
+.newtag{display:table;position:relative;z-index:2;margin:0 0 6px;padding:3px 10px;border-radius:5px;background:#d60000;color:#fff;font-size:.85rem;font-weight:800}
+.card .newtag{margin:6px}
 </style>
 </head>
 <body>
@@ -133,7 +138,8 @@ let mods = [
 ];
 const site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png', dlbase:'855'};
 const $ = id => document.getElementById(id);
-const cover = m => m.img ? `<img class="cover" src="${m.img}" alt="${m.name}">` : `<div class="cover">${m.name}</div>`;
+const isNew = m => !isUp(m) && Date.now() - stamp(m) < 864e5; // 1 araw lang ang NEW MOD
+const cover = m => `<div class="shot">${isNew(m) ? '<b class="newtag">NEW MOD</b>' : ''}${m.img ? `<img class="cover" src="${m.img}" alt="${m.name}">` : `<div class="cover">${m.name}</div>`}</div>`;
 const seen = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
 }));
@@ -180,9 +186,11 @@ function video(m){
 }
 let hits;
 function total(){
-  const base = parseInt(String(site.dlbase || '').replace(/\D/g, ''), 10) || 0;
+  const num = v => parseInt(String(v || '').replace(/\D/g, ''), 10) || 0;
+  const base = num(site.dlbase); // ang itinakda mo sa editor
+  const added = Math.max(0, (hits || 0) - num(site.dlat)); // downloads pagkatapos mong itakda
   $('total').hidden = hits === undefined && !base;
-  $('total').innerHTML = `<b>${(base + (hits || 0)).toLocaleString('en-US')}</b>Total downloads`;
+  $('total').innerHTML = `<b>${(base + added).toLocaleString('en-US')}</b>Total downloads`;
 }
 const count = op => fetch(`https://abacus.jasoncameron.dev/${op}/felixmodder67-flxmods/downloads`, {cache:'no-store', keepalive:true})
   .then(r => r.ok ? r.json() : op === 'get' && r.status === 404 ? {value:0} : Promise.reject())

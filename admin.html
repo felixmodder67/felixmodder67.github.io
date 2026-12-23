@@ -45,7 +45,13 @@ const snap = m => ({out: released(m), sig: JSON.stringify([m.name, m.desc, (m.fe
 const remember = () => old = new WeakMap(mods.map(m => [m, snap(m)]));
 const day = t => new Date(t).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
 let site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png', dlbase:'855'}, siteSha, logo, qr;
-const titles = {name:'Website name', title:'Big title', credit:'Line under the title', about:'Description', heading:'Mods section title', requirements:'Requirements', footer:'Bottom text', paypal:'PayPal.me link', dlbase:'Starting download count'};
+const titles = {name:'Website name', title:'Big title', credit:'Line under the title', about:'Description', heading:'Mods section title', requirements:'Requirements', footer:'Bottom text', paypal:'PayPal.me link'};
+let shown = 0, newTotal = null;
+const num = v => parseInt(String(v ?? '').replace(/\D/g, ''), 10) || 0;
+const getHits = () => fetch('https://abacus.jasoncameron.dev/get/felixmodder67-flxmods/downloads', {cache:'no-store'})
+  .then(r => r.ok ? r.json() : r.status === 404 ? {value:0} : Promise.reject())
+  .then(d => d.value)
+  .catch(() => { throw new Error('Could not read the download counter. Try again.'); });
 try { saved = JSON.parse(localStorage.getItem('flx') || '{}'); } catch {}
 const host = location.hostname;
 const folder = location.pathname.split('/').find(p => p && p !== 'admin' && !p.endsWith('.html'));
@@ -79,6 +85,9 @@ function drawSite() {
   for (const [k, title] of Object.entries(titles)) {
     const el = make('input'); el.value = site[k] ?? ''; el.oninput = () => site[k] = el.value; field(title, el);
   }
+  const dl = make('input'); dl.inputMode = 'numeric'; dl.value = newTotal ?? shown;
+  dl.oninput = () => newTotal = dl.value;
+  field('Total downloads (shown on the website)', dl);
   const pic = make('input'); pic.type = 'file'; pic.accept = 'image/*';
   pic.onchange = async () => { logo = await shrink(pic.files[0], 'image/png'); say('Logo ready. Tap Save changes.'); };
   field('New logo', pic);
@@ -142,6 +151,7 @@ $('go').onclick = async () => {
       const f = await gh('/contents/site.json');
       Object.assign(site, JSON.parse(fromB64(f.content))); siteSha = f.sha;
     } catch (e) { if (e.status !== 404) throw e; }
+    shown = num(site.dlbase) + Math.max(0, await getHits().then(h => h - num(site.dlat)).catch(() => 0));
     try {
       if ($('keep').checked) localStorage.setItem('flx', JSON.stringify({repo: $('repo').value, token: $('token').value}));
       else localStorage.removeItem('flx');
@@ -155,6 +165,7 @@ $('save').onclick = async () => {
   if (mods.some(m => !m.name.trim())) return say('Every mod needs a name.');
   $('save').disabled = true; say('Saving…');
   try {
+    if (/\d/.test(newTotal ?? '')) { const at = await getHits(); site.dlbase = String(num(newTotal)); site.dlat = at; }
     for (const m of mods) {
       if (!m.id) {
         const base = m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mod';
@@ -188,7 +199,7 @@ $('save').onclick = async () => {
       site.qr = name; qr = null;
     }
     const s = await gh('/contents/site.json', {message: 'Update website text', content: toB64(JSON.stringify(site, null, 1)), sha: siteSha});
-    siteSha = s.content.sha; say('Saved. Your website updates in 1–2 minutes.');
+    siteSha = s.content.sha; newTotal = null; say('Saved. Your website updates in 1–2 minutes.');
   } catch (e) { say(e.message); }
   $('save').disabled = false;
 };
