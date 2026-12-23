@@ -58,7 +58,7 @@
  },
  {
   "id": "policeexteafunctionflx-v1-1-0",
-  "name": "PoliceExteaFunctionFLX v1.1.0",
+  "name": "PoliceExtraFunctionFLX v1.1.0",
   "desc": "WORKING RADAR GUN & RADAR ON VEHICLE",
   "features": [
    "✅32BIT",
@@ -77,6 +77,27 @@
    {
     "label": "PLUGIN",
     "url": "https://modsfire.com/rut3X509N55Vp8e"
+   }
+  ]
+ },
+ {
+  "id": "ultratrafficflx-v1-1-0",
+  "name": "UltraTrafficFLX v1.1.0",
+  "desc": "SUPER ULTRA TRAFFIC GAME EXPERIENCE",
+  "features": [
+   "🔹- WORK BOTH 64BIT & 32BIT",
+   "🔹- HAVE A CONFIGURATION INI",
+   "🔹- SUPER TRAFFIC WITHOUT CRASH & LAG",
+   "🔹- ADJUSTMENT FOR VEHICLE & PED TRAFFIC 🚦",
+   "🔹- DO NOT USE POPCYCLE.DAT WHEN U USE THIS MOD ⚠️"
+  ],
+  "link": "https://modsfire.com/4suUsgww922yd3W",
+  "video": "https://youtu.be/utyXzVMV9CY?si=HDyJBJMLV_FpnN1b",
+  "img": "ultratrafficflx-v1-1-0-1797994036475.jpg",
+  "links": [
+   {
+    "label": "PLUGIN",
+    "url": "https://modsfire.com/4suUsgww922yd3W"
    }
   ]
  }
