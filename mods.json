@@ -1,17 +1,83 @@
 [
  {
   "id": "npcai",
-  "name": "NPCAI Police Mod",
-  "desc": "Police duty, MDT, partners and NPC commands.",
+  "name": "NpcAiPoliceMod v1.3.0",
+  "desc": "NPC VOICE TALK,WORKING MDT,PARTNERS,POLICE SYSTEMS",
   "features": [
-   "Go on police duty",
-   "Use the MDT",
-   "Work with partners",
-   "Give commands to NPCs"
+   "💻WORKING MDT",
+   "‎🧩WORKING RADIO MIC",
+   "‎🧩WORKING NPC MIC",
+   "‎🧩WORKING PARTNER MIC",
+   "‎🧩WORKING POLICE CODES",
+   "‎🌐10-52 - PARAMEDIC",
+   "‎🌐10-70 - FIREMAN",
+   "‎🌐ID CHECK",
+   "‎🌐10-28 - PLATE CHECK",
+   "‎🌐10-27 - LICENSE CHECK",
+   "‎🌐10-8 - AVAILABLE",
+   "‎🌐10-23 - EN ROUTE",
+   "‎🌐10-97 - ON SCENE",
+   "‎🌐10-6 - BUSY",
+   "‎🌐10-86 - ON DUTY",
+   "‎🌐10-7 - OFF DUTY",
+   "‎🌐10-4 - ACKNOWLEDGE",
+   "‎🌐10-51 - TOW TRUCK",
+   "‎🌐10-67 - MEDICAL EXAM",
+   "‎🌐CODE 3 - BACKUPS",
+   "‎🌐CODE 4 - ABORT",
+   "‎🌐10-38 - TRAFFIC STOP",
+   "‎🧩INGAME CONFIGURATION",
+   "‎🧩WORKING ALPR",
+   "‎🧩5 CALLOUTS",
+   "‎🧩CITATION NOTEPAD",
+   "‎🧩SKIN GARAGE",
+   "‎🧩VEHICLE GARAGE",
+   "‎🧩WEAPON GARAGE",
+   "‎🧩PARTNER SELECTOR",
+   "‎🧩POLICE BASES",
+   "‎🧩DETAIN CORDS",
+   "‎🧩RADIO HOLD ANIM",
+   "‎🧩HOSTLER HOLD ANIM",
+   "‎🧩MDT & CITATION NOTE PAD HOLD ANIM",
+   "‎🧩BACKBACK MENU",
+   "‎"
   ],
-  "link": "",
-  "video": "",
-  "img": "npcai.png",
-  "links": []
+  "link": "https://modsfire.com/a5oNFGZuldao6gE",
+  "video": "https://youtu.be/zVskpe9rgBo?si=MuaASkAswnzITm0F",
+  "img": "npcai-1797993073919.jpg",
+  "links": [
+   {
+    "label": "PLUGIN & MODIFIED APP",
+    "url": "https://modsfire.com/a5oNFGZuldao6gE"
+   },
+   {
+    "label": "LANGUAGE PACK + TUTORIAL",
+    "url": "https://modsfire.com/qGf7Duhe2Z5Fh3H"
+   }
+  ]
+ },
+ {
+  "id": "policeexteafunctionflx-v1-1-0",
+  "name": "PoliceExteaFunctionFLX v1.1.0",
+  "desc": "WORKING RADAR GUN & RADAR ON VEHICLE",
+  "features": [
+   "✅32BIT",
+   "✅64BIT",
+   "✅2.10 & 2.00",
+   "✅60 KPH LIMIT",
+   "✅180 KPH MAXIMUM",
+   "✅NO DFF IMPORT NEEDED",
+   "✅INCREASE RANGE OF SCANNING",
+   "✅WORKING RADAR ON VEHICLE & ON FOOT"
+  ],
+  "link": "https://modsfire.com/rut3X509N55Vp8e",
+  "video": "https://youtu.be/LT66J-qVJNs?si=ipt1NAY8msqkCdKl",
+  "img": "policeexteafunctionflx-v1-1-0-1797993077318.jpg",
+  "links": [
+   {
+    "label": "PLUGIN",
+    "url": "https://modsfire.com/rut3X509N55Vp8e"
+   }
+  ]
  }
 ]
