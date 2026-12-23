@@ -1,0 +1,85 @@
+[
+ {
+  "id": "npcai",
+  "name": "NPCAI Police Mod",
+  "desc": "Police duty, MDT, partners and NPC commands.",
+  "features": [
+   "Go on police duty",
+   "Use the MDT",
+   "Work with partners",
+   "Give commands to NPCs"
+  ],
+  "link": "",
+  "video": "",
+  "img": "npcai.png"
+ },
+ {
+  "id": "ultratraffic",
+  "name": "UltraTrafficFLX",
+  "desc": "Control how busy the streets are.",
+  "features": [
+   "Adjust the number of vehicles",
+   "Adjust the number of people on the road"
+  ],
+  "link": "",
+  "video": "",
+  "img": "ultratraffic.png"
+ },
+ {
+  "id": "aircraft",
+  "name": "AirCraftControlFLX",
+  "desc": "Controls for aircraft.",
+  "features": [
+   "Controls made for aircraft"
+  ],
+  "link": "",
+  "video": "",
+  "img": "aircraft.png"
+ },
+ {
+  "id": "filipinovoice",
+  "name": "FilipinoVoice",
+  "desc": "Filipino voices for NPCs.",
+  "features": [
+   "NPCs speak with Filipino voices"
+  ],
+  "link": "",
+  "video": "",
+  "img": "filipinovoice.png"
+ },
+ {
+  "id": "jeepney",
+  "name": "Jeepney Driver",
+  "desc": "Drive a jeepney route.",
+  "features": [
+   "Drive a jeepney",
+   "Work the terminals and drop-off points"
+  ],
+  "link": "",
+  "video": "",
+  "img": "jeepney.png"
+ },
+ {
+  "id": "zombie",
+  "name": "Zombie Mod",
+  "desc": "Zombies and a total blackout.",
+  "features": [
+   "Zombies on the map",
+   "Total blackout"
+  ],
+  "link": "",
+  "video": "",
+  "img": "zombie.png"
+ },
+ {
+  "id": "radargun",
+  "name": "RadarGun",
+  "desc": "Check how fast vehicles are going.",
+  "features": [
+   "Radar gun that reads vehicle speed"
+  ],
+  "link": "",
+  "video": "",
+  "img": "radargun.png"
+ }
+]

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FLX Mods Editor</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:20px 16px 60px;font:16px/1.5 system-ui,sans-serif}
+label{display:block;margin:10px 0;font-weight:600}
+input:not([type=checkbox]),textarea{display:block;width:100%;font:inherit;padding:10px;margin-top:4px}
+details{border:1px solid #8886;border-left:6px solid #0a6ff0;border-radius:8px;padding:12px;margin:10px 0}
+summary{font-weight:600}
+button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:6px;background:#0a6ff0;color:#fff;margin:6px 6px 0 0}
+.red{background:#c4121b}
+#msg{position:sticky;bottom:0;background:Canvas;padding:10px 0;font-weight:600}
+</style>
+</head>
+<body>
+<h1>FLX Mods Editor</h1>
+<p><a href="./">Back to website</a></p>
+<section id="login">
+<label>Repository (username/repo)<input id="repo" autocapitalize="off"></label>
+<label>GitHub token<input id="token" type="password" autocomplete="current-password"></label>
+<label><input id="keep" type="checkbox"> Remember me on this phone</label>
+<button id="go">Log in</button>
+</section>
+<section id="editor" hidden>
+<div id="items"></div>
+<button id="add">Add mod</button><button id="save">Save changes</button><button id="out" class="red">Log out</button>
+</section>
+<p id="msg" role="status"></p>
+<script>
+const $ = id => document.getElementById(id);
+const make = t => document.createElement(t);
+const say = t => $('msg').textContent = t;
+let mods = [], sha, saved = {};
+try { saved = JSON.parse(localStorage.getItem('flx') || '{}'); } catch {}
+const host = location.hostname;
+const folder = location.pathname.split('/').find(p => p && p !== 'admin' && !p.endsWith('.html'));
+$('repo').value = saved.repo || (host.endsWith('.github.io') ? `${host.split('.')[0]}/${folder || host}` : '');
+$('token').value = saved.token || '';
+$('keep').checked = !!saved.token;
+
+async function gh(path, body) {
+  const r = await fetch(`https://api.github.com/repos/${$('repo').value.trim()}${path}`, {
+    method: body ? 'PUT' : 'GET', cache: 'no-store',
+    headers: {Authorization: `Bearer ${$('token').value.trim()}`, Accept: 'application/vnd.github+json'},
+    body: body && JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error({401:'Wrong or expired token.', 403:'The token needs Contents: Read and write.', 404:'Repository or file not found. Check the name, the token access and that mods.json is uploaded.', 409:'The file changed. Reload and try again.'}[r.status] || `GitHub error ${r.status}`);
+  return r.json();
+}
+const toB64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')), c => c.charCodeAt(0)));
+
+async function shrink(file) {
+  const b = await createImageBitmap(file), k = Math.min(1, 1280 / b.width), c = make('canvas');
+  c.width = b.width * k; c.height = b.height * k;
+  c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .85).split(',')[1];
+}
+
+function draw(open) {
+  $('items').textContent = '';
+  mods.forEach((m, i) => {
+    const d = make('details'), s = make('summary');
+    d.open = i === open; s.textContent = m.name || 'New mod'; d.append(s);
+    const field = (title, el, on) => { const l = make('label'); l.textContent = title; el.oninput = on; l.append(el); d.append(l); };
+    const text = (title, k) => { const el = make('input'); el.value = m[k] || ''; field(title, el, () => m[k] = el.value); };
+    text('Name', 'name'); text('Short description', 'desc');
+    const area = make('textarea'); area.rows = 5; area.value = (m.features || []).join('\n');
+    field('Features (one per line)', area, () => m.features = area.value.split('\n'));
+    text('ModsFire link', 'link'); text('YouTube video link', 'video');
+    const pic = make('input'); pic.type = 'file'; pic.accept = 'image/*';
+    field('New picture', pic, async () => { m.photo = await shrink(pic.files[0]); say('Picture ready. Tap Save changes.'); });
+    const del = make('button'); del.className = 'red'; del.textContent = 'Delete mod';
+    del.onclick = () => { if (confirm(`Delete ${m.name || 'this mod'}?`)) { mods.splice(i, 1); draw(); say('Tap Save changes to finish.'); } };
+    d.append(del); $('items').append(d);
+  });
+}
+
+$('go').onclick = async () => {
+  say('Checking…');
+  try {
+    const repo = await gh('');
+    if (!repo.permissions?.push) throw new Error('This token cannot edit this website.');
+    const file = await gh('/contents/mods.json');
+    mods = JSON.parse(fromB64(file.content)); sha = file.sha;
+    try {
+      if ($('keep').checked) localStorage.setItem('flx', JSON.stringify({repo: $('repo').value, token: $('token').value}));
+      else localStorage.removeItem('flx');
+    } catch {}
+    $('login').hidden = true; $('editor').hidden = false; draw(); say('');
+  } catch (e) { say(e.message); }
+};
+$('add').onclick = () => { mods.push({id:'', name:'', desc:'', features:[], link:'', video:'', img:''}); draw(mods.length - 1); };
+$('out').onclick = () => { localStorage.removeItem('flx'); location.reload(); };
+$('save').onclick = async () => {
+  if (mods.some(m => !m.name.trim())) return say('Every mod needs a name.');
+  $('save').disabled = true; say('Saving…');
+  try {
+    for (const m of mods) {
+      if (!m.id) {
+        const base = m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mod';
+        let id = base, n = 2;
+        while (['mods','socials','home','page','list','q'].includes(id) || mods.some(x => x.id === id)) id = `${base}-${n++}`;
+        m.id = id;
+      }
+      m.features = (m.features || []).map(f => f.trim()).filter(Boolean);
+      if (m.photo) {
+        const name = `${m.id}-${Date.now()}.jpg`;
+        await gh(`/contents/${name}`, {message: `Add ${name}`, content: m.photo});
+        m.img = name; delete m.photo;
+      }
+    }
+    const r = await gh('/contents/mods.json', {message: 'Update mods', content: toB64(JSON.stringify(mods, null, 1)), sha});
+    sha = r.content.sha; say('Saved. Your website updates in 1–2 minutes.');
+  } catch (e) { say(e.message); }
+  $('save').disabled = false;
+};
+</script>
+</body>
+</html>
