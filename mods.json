@@ -266,17 +266,41 @@
  },
  {
   "id": "survivorzflx-v1-1-0",
-  "name": "[⚒️] SurvivorZFLX v1.1.0 ",
+  "name": "SurvivorZFLX v1.1.0 ",
   "desc": "MAKES THE WHOLE WORLD OF GTA SA TURN TO A ZOMBIE APOCALYPSE",
   "features": [
-   "⚒️SOON"
+   "FEATURES:",
+   "🔹BEST SURVIVAL MOD FOR GTA SA",
+   "🔹WORKING ON 32BIT&64BIT",
+   "🔹REALISTIC SURVIVAL EXPERIENCE",
+   "🔹COLLECTING LOOT SYSTEM",
+   "🔹ANTI-CHEAT",
+   "🔹NO NEEDED MAPPINGS (THE MODS CREATE PROPS)",
+   "🔹RED ZONE, ORANGE ZONE, GREEN ZONE",
+   "🔹AGGRESSIVE ZOMBIES & PASSIVE ZOMBIES",
+   "🔹EARN 10$ EACH KILL",
+   "🔹DAYS, KILL, COUNTER",
+   "🔹DAMAGE INDICATOR",
+   "🔹REPAIR VEHICLES",
+   "🔹NO ELECTRIC/LIGHYS ON WHOLE CITY",
+   "🔹SPECIAL VEHICLES (TANK, SWAT VAN, AND MORE)",
+   "🔹FULL WEAPON CONTROL",
+   "MISSIONS:",
+   "🔸RECRUIT THE 3 HOMIES",
+   "🔸EVERY ORANGE ZONE CLEAR EARN $1000 INGAME",
+   "🔸ONCE YOU COMPLETE 15 ORANGE ZONE YOU WILL EARN $1,000,000 INGAME"
   ],
-  "link": "",
-  "video": "",
-  "img": "survivorzflx-v1-1-0-1797999163630.jpg",
-  "links": [],
-  "upcoming": true,
-  "added": "2026-12-23T04:12:46.281Z",
+  "link": "https://modsfire.com/yVN2ldmjem8Lzct",
+  "video": "https://youtu.be/STo3Nuc_P48?si=xDsvIFf-4rWhUfCU",
+  "img": "survivorzflx-v1-1-0-1798031121495.jpg",
+  "links": [
+   {
+    "label": "PLUGIN",
+    "url": "https://modsfire.com/yVN2ldmjem8Lzct"
+   }
+  ],
+  "upcoming": false,
+  "added": "2026-12-23T13:05:24.290Z",
   "cat": "PLUGIN"
  },
  {
