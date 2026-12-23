@@ -73,7 +73,24 @@ function draw(open) {
     text('Name', 'name'); text('Short description', 'desc');
     const area = make('textarea'); area.rows = 5; area.value = (m.features || []).join('\n');
     field('Features (one per line)', area, () => m.features = area.value.split('\n'));
-    text('ModsFire link', 'link'); text('YouTube video link', 'video');
+    m.links ??= m.link ? [{label:'', url:m.link}] : [];
+    const box = make('div');
+    const rows = () => {
+      box.textContent = '';
+      m.links.forEach((l, j) => {
+        const f = make('fieldset');
+        const input = (title, k) => { const lab = make('label'); lab.textContent = title; const el = make('input'); el.value = l[k] || ''; el.oninput = () => l[k] = el.value; lab.append(el); f.append(lab); };
+        input(`Caption ${j + 1}`, 'label'); input('Download link', 'url');
+        const rm = make('button'); rm.className = 'red'; rm.textContent = 'Remove link';
+        rm.onclick = () => { m.links.splice(j, 1); rows(); };
+        f.append(rm); box.append(f);
+      });
+      const more = make('button'); more.textContent = 'Add download link';
+      more.onclick = () => { m.links.push({label:'', url:''}); rows(); };
+      box.append(more);
+    };
+    rows(); d.append(box);
+    text('YouTube video link', 'video');
     const pic = make('input'); pic.type = 'file'; pic.accept = 'image/*';
     field('New picture', pic, async () => { m.photo = await shrink(pic.files[0]); say('Picture ready. Tap Save changes.'); });
     const del = make('button'); del.className = 'red'; del.textContent = 'Delete mod';
@@ -110,6 +127,8 @@ $('save').onclick = async () => {
         m.id = id;
       }
       m.features = (m.features || []).map(f => f.trim()).filter(Boolean);
+      m.links = (m.links || []).map(l => ({label: (l.label || '').trim(), url: (l.url || '').trim()})).filter(l => l.url);
+      m.link = m.links[0]?.url || '';
       if (m.photo) {
         const name = `${m.id}-${Date.now()}.jpg`;
         await gh(`/contents/${name}`, {message: `Add ${name}`, content: m.photo});
