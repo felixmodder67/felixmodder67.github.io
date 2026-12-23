@@ -65,23 +65,23 @@ a.btn{animation:glow 2.4s infinite}
 <a href="https://www.tiktok.com/@felixmodder67" target="_blank" rel="noopener">TikTok</a>
 <a href="https://discord.gg/sSCqev6Ay" target="_blank" rel="noopener">Discord</a>
 </nav>
-<a href="#"><img src="logo.png" alt="FLX Mods"></a>
+<a href="#"><img id="logo" src="logo.png" alt="FLX Mods"></a>
 </header>
 <div id="home">
 <section class="hero"><div>
-<h1>GTA SA ANDROID MODS</h1>
-<p style="margin:0 0 8px;font-size:1.4rem;font-weight:600">MODS WORK BY FLXMODS</p>
-<p>Police work, jeepney routes, zombies and more, made by FelixModder.</p>
+<h1 data-t="title">GTA SA ANDROID MODS</h1>
+<p data-t="credit" style="margin:0 0 8px;font-size:1.4rem;font-weight:600">MODS WORK BY FLXMODS</p>
+<p data-t="about">Police work, jeepney routes, zombies and more, made by FelixModder.</p>
 </div></section>
 <main>
-<h2 id="mods">All mods</h2>
+<h2 id="mods" data-t="heading">All mods</h2>
 <input id="q" type="search" placeholder="Search mods" aria-label="Search mods">
 <div class="grid" id="list"></div>
 </main>
 </div>
 <main id="page" hidden></main>
 <footer>
-<p>Made by FelixModder</p>
+<p data-t="footer">Made by FelixModder</p>
 </footer>
 <script>
 // Backup list only. Edit your mods in admin.html, which saves to mods.json.
@@ -94,6 +94,7 @@ let mods = [
  {id:'zombie', name:'Zombie Mod', desc:'Zombies and a total blackout.', features:['Zombies on the map','Total blackout'], link:'', video:'', img:'zombie.png'},
  {id:'radargun', name:'RadarGun', desc:'Check how fast vehicles are going.', features:['Radar gun that reads vehicle speed'], link:'', video:'', img:'radargun.png'}
 ];
+const site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png'};
 const $ = id => document.getElementById(id);
 const cover = m => m.img ? `<img class="cover" src="${m.img}" alt="${m.name}">` : `<div class="cover">${m.name}</div>`;
 const seen = new IntersectionObserver(es => es.forEach(e => {
@@ -114,20 +115,27 @@ function downloads(m){
   const links = (m.links?.length ? m.links : [{url: m.link}]).filter(l => l.url);
   return links.length ? `<div class="dl">${links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label || 'Download on ModsFire'}</a>`).join('')}</div>` : '<span class="btn soon">Download coming soon</span>';
 }
+function paint(){
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = site[el.dataset.t] ?? '');
+  $('logo').src = document.querySelector('link[rel=icon]').href = site.logo;
+  $('logo').alt = site.name;
+}
 function route(){
   const h = location.hash.slice(1), m = mods.find(x => x.id === h);
   $('home').hidden = !!m; $('page').hidden = !m;
-  document.title = m ? m.name + ' | FLX Mods' : 'FLX Mods';
+  document.title = m ? m.name + ' | ' + site.name : site.name;
   if (m) $('page').innerHTML = `<p><a href="#mods">Back to all mods</a></p>${cover(m)}<h1>${m.name}</h1><p>${m.desc}</p>` +
     downloads(m) +
     ` <a class="btn yt" href="${m.video || 'https://youtube.com/@felixmodder67'}" target="_blank" rel="noopener">Watch The Video Showcase</a>` +
-    `<h2>Features</h2><ul>${m.features.map(f => `<li>${f}</li>`).join('')}</ul><h2>Requirements</h2><p>GTA San Andreas for Android with AML.</p>`;
+    `<h2>Features</h2><ul>${m.features.map(f => `<li>${f}</li>`).join('')}</ul><h2>Requirements</h2><p data-t="requirements"></p>`;
+  paint();
   const t = !m && h && $(h);
   if (t) t.scrollIntoView(); else scrollTo(0,0);
 }
 $('q').addEventListener('input', list);
 addEventListener('hashchange', route);
 list(); route();
+fetch('site.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(d => { Object.assign(site, d); route(); }).catch(() => {});
 const clean = v => Array.isArray(v) ? v.map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k, clean(x)])) : String(v ?? '').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 fetch('mods.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
   mods = data.map(m => Object.fromEntries(Object.entries(m).map(([k,v]) => [k, clean(v)])));

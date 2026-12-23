@@ -28,6 +28,7 @@ button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:6px
 <button id="go">Log in</button>
 </section>
 <section id="editor" hidden>
+<details id="site"></details>
 <div id="items"></div>
 <button id="add">Add mod</button><button id="save">Save changes</button><button id="out" class="red">Log out</button>
 </section>
@@ -37,6 +38,8 @@ const $ = id => document.getElementById(id);
 const make = t => document.createElement(t);
 const say = t => $('msg').textContent = t;
 let mods = [], sha, saved = {};
+let site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png'}, siteSha, logo;
+const titles = {name:'Website name', title:'Big title', credit:'Line under the title', about:'Description', heading:'Mods section title', requirements:'Requirements', footer:'Bottom text'};
 try { saved = JSON.parse(localStorage.getItem('flx') || '{}'); } catch {}
 const host = location.hostname;
 const folder = location.pathname.split('/').find(p => p && p !== 'admin' && !p.endsWith('.html'));
@@ -50,17 +53,29 @@ async function gh(path, body) {
     headers: {Authorization: `Bearer ${$('token').value.trim()}`, Accept: 'application/vnd.github+json'},
     body: body && JSON.stringify(body)
   });
-  if (!r.ok) throw new Error({401:'Wrong or expired token.', 403:'The token needs Contents: Read and write.', 404:'Repository or file not found. Check the name, the token access and that mods.json is uploaded.', 409:'The file changed. Reload and try again.'}[r.status] || `GitHub error ${r.status}`);
+  if (!r.ok) throw Object.assign(new Error({401:'Wrong or expired token.', 403:'The token needs Contents: Read and write.', 404:'Repository or file not found. Check the name, the token access and that mods.json is uploaded.', 409:'The file changed. Reload and try again.'}[r.status] || `GitHub error ${r.status}`), {status: r.status});
   return r.json();
 }
 const toB64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
 const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')), c => c.charCodeAt(0)));
 
-async function shrink(file) {
+async function shrink(file, type = 'image/jpeg') {
   const b = await createImageBitmap(file), k = Math.min(1, 1280 / b.width), c = make('canvas');
   c.width = b.width * k; c.height = b.height * k;
   c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', .85).split(',')[1];
+  return c.toDataURL(type, .85).split(',')[1];
+}
+
+function drawSite() {
+  const d = $('site'), s = make('summary');
+  d.textContent = ''; s.textContent = 'Website text and logo'; d.append(s);
+  const field = (title, el) => { const l = make('label'); l.textContent = title; l.append(el); d.append(l); };
+  for (const [k, title] of Object.entries(titles)) {
+    const el = make('input'); el.value = site[k] ?? ''; el.oninput = () => site[k] = el.value; field(title, el);
+  }
+  const pic = make('input'); pic.type = 'file'; pic.accept = 'image/*';
+  pic.onchange = async () => { logo = await shrink(pic.files[0], 'image/png'); say('Logo ready. Tap Save changes.'); };
+  field('New logo', pic);
 }
 
 function draw(open) {
@@ -107,10 +122,14 @@ $('go').onclick = async () => {
     const file = await gh('/contents/mods.json');
     mods = JSON.parse(fromB64(file.content)); sha = file.sha;
     try {
+      const f = await gh('/contents/site.json');
+      Object.assign(site, JSON.parse(fromB64(f.content))); siteSha = f.sha;
+    } catch (e) { if (e.status !== 404) throw e; }
+    try {
       if ($('keep').checked) localStorage.setItem('flx', JSON.stringify({repo: $('repo').value, token: $('token').value}));
       else localStorage.removeItem('flx');
     } catch {}
-    $('login').hidden = true; $('editor').hidden = false; draw(); say('');
+    $('login').hidden = true; $('editor').hidden = false; drawSite(); draw(); say('');
   } catch (e) { say(e.message); }
 };
 $('add').onclick = () => { mods.push({id:'', name:'', desc:'', features:[], link:'', video:'', img:''}); draw(mods.length - 1); };
@@ -123,7 +142,7 @@ $('save').onclick = async () => {
       if (!m.id) {
         const base = m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mod';
         let id = base, n = 2;
-        while (['mods','socials','home','page','list','q'].includes(id) || mods.some(x => x.id === id)) id = `${base}-${n++}`;
+        while (['mods','socials','home','page','list','q','logo'].includes(id) || mods.some(x => x.id === id)) id = `${base}-${n++}`;
         m.id = id;
       }
       m.features = (m.features || []).map(f => f.trim()).filter(Boolean);
@@ -136,7 +155,14 @@ $('save').onclick = async () => {
       }
     }
     const r = await gh('/contents/mods.json', {message: 'Update mods', content: toB64(JSON.stringify(mods, null, 1)), sha});
-    sha = r.content.sha; say('Saved. Your website updates in 1–2 minutes.');
+    sha = r.content.sha;
+    if (logo) {
+      const name = `logo-${Date.now()}.png`;
+      await gh(`/contents/${name}`, {message: `Add ${name}`, content: logo});
+      site.logo = name; logo = null;
+    }
+    const s = await gh('/contents/site.json', {message: 'Update website text', content: toB64(JSON.stringify(site, null, 1)), sha: siteSha});
+    siteSha = s.content.sha; say('Saved. Your website updates in 1–2 minutes.');
   } catch (e) { say(e.message); }
   $('save').disabled = false;
 };
