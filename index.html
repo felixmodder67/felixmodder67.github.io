@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FelixModder Mods</title>
+<meta name="claude:search" content="A download site for FelixModder's GTA San Andreas Android mods. Visitors browse the mod list, filter by name, and read how to install. Road-sign style with yellow accents on a light or dark background.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f7;--ink:#14213d;--mute:#4d5a73;--line:#cbd3df;--sign:#14213d;--signink:#fff;--yellow:#ffc43d;--onyellow:#14213d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1528;--ink:#eef2f8;--mute:#a9b5cc;--line:#2b3a5c;--sign:#1c2b4d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1528;--ink:#eef2f8;--mute:#a9b5cc;--line:#2b3a5c;--sign:#1c2b4d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.05;margin:0}
+header{background:var(--sign);color:var(--signink);padding:40px 20px 34px;border-bottom:10px dashed var(--yellow)}
+header div,main{max-width:760px;margin:0 auto}
+h1{font-size:clamp(2.8rem,13vw,4.8rem)}
+header p{margin:10px 0 0}
+main{padding:28px 20px 48px}
+h2{font-size:2rem;margin-bottom:12px}
+input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:transparent;color:var(--ink)}
+ul{list-style:none;padding:0;margin:0 0 40px}
+li.mod{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.info{flex:1 1 240px}
+h3{font-size:1.6rem}
+.info p{margin:4px 0 0;color:var(--mute)}
+.btn{padding:10px 18px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--yellow);color:var(--onyellow)}
+.soon{background:transparent;color:var(--mute);border:2px solid var(--line)}
+ol{padding-left:22px}
+li{margin-bottom:4px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+footer{text-align:center;color:var(--mute);padding:0 20px 28px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>FelixModder Mods</h1>
+<p>Mga mod para sa GTA San Andreas sa Android.</p>
+</div></header>
+<main>
+<h2>Mga mod</h2>
+<input id="q" type="search" placeholder="Hanapin ang mod" aria-label="Hanapin ang mod">
+<ul id="list"></ul>
+<h2>Paano i-install</h2>
+<ol>
+<li>Siguraduhing may AML (Android Mod Loader) ang GTA SA mo.</li>
+<li>I-download ang mod sa ModsFire at i-extract.</li>
+<li>Ilagay ang mga file sa folder na nakasulat sa README ng mod.</li>
+<li>Buksan ang laro at subukan.</li>
+</ol>
+</main>
+<footer>Gawa ni FelixModder</footer>
+<script>
+// Dito magdagdag ng mod. Ilagay ang ModsFire link sa "link".
+const mods = [
+ {name:'NPCAI Police Mod', desc:'Police duty, MDT, partners, at utos sa mga NPC.', link:''},
+ {name:'UltraTrafficFLX', desc:'Ayusin ang dami ng sasakyan at tao sa daan.', link:''},
+ {name:'AirCraftControlFLX', desc:'Kontrol para sa mga aircraft.', link:''},
+ {name:'FilipinoVoice', desc:'Boses na Filipino para sa mga NPC.', link:''},
+ {name:'Jeepney Driver', desc:'Pumasada ng jeep sa mga terminal at babaan.', link:''},
+ {name:'Zombie Mod', desc:'Mga zombie at total blackout sa mapa.', link:''},
+ {name:'RadarGun', desc:'Radar gun para sa bilis ng mga sasakyan.', link:''}
+];
+const list = document.getElementById('list');
+function show(q){
+  list.textContent = '';
+  const hits = mods.filter(m => m.name.toLowerCase().includes(q.trim().toLowerCase()));
+  hits.forEach(m => {
+    const li = document.createElement('li'); li.className = 'mod';
+    li.innerHTML = '<div class="info"><h3></h3><p></p></div>';
+    li.querySelector('h3').textContent = m.name;
+    li.querySelector('p').textContent = m.desc;
+    const b = document.createElement(m.link ? 'a' : 'span');
+    b.className = m.link ? 'btn' : 'btn soon';
+    b.textContent = m.link ? 'Download sa ModsFire' : 'Malapit na';
+    if (m.link) { b.href = m.link; b.target = '_blank'; b.rel = 'noopener'; }
+    li.append(b); list.append(li);
+  });
+  if (!hits.length) list.innerHTML = '<li class="mod">Walang mod na ganyan ang pangalan. Subukan ang ibang salita.</li>';
+}
+document.getElementById('q').addEventListener('input', e => show(e.target.value));
+show('');
+</script>
+</body>
+</html>
