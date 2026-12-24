@@ -43,6 +43,8 @@ input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);bor
 .cover{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;color:#fff;font-size:1.5rem;background:linear-gradient(115deg,#0050b0 62%,#fff 62% 72%,#0060f0 72%)}
 img.cover{display:block;width:100%;height:auto;padding:0;object-fit:cover}
 #page .cover{border-radius:10px;font-size:2rem}
+.cover.sq{aspect-ratio:1}
+#page .cover.sq{max-width:480px}
 .btn{display:inline-block;padding:13px 26px;border-radius:6px;font-weight:600;text-decoration:none;background:linear-gradient(#0060f0,#0050b0);color:#fff}
 .soon{background:none;color:var(--mute);border:2px dashed var(--line)}
 footer{text-align:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
@@ -146,7 +148,7 @@ let mods = [
 const site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', otherHeading:'OTHER GAMES MODS FROM OVER THE WORLD', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png', dlbase:'855'};
 const $ = id => document.getElementById(id);
 const isNew = m => !isUp(m) && Date.now() - stamp(m) < 864e5; // 1 araw lang ang NEW MOD
-const cover = m => `<div class="shot">${isNew(m) ? '<b class="newtag">NEW MOD</b>' : ''}${m.img ? `<img class="cover" src="${m.img}" alt="${m.name}">` : `<div class="cover">${m.name}</div>`}</div>`;
+const cover = m => `<div class="shot">${isNew(m) ? '<b class="newtag">NEW MOD</b>' : ''}${m.img ? `<img class="cover${m.shape === 'square' ? ' sq' : ''}" src="${m.img}" alt="${m.name}">` : `<div class="cover${m.shape === 'square' ? ' sq' : ''}">${m.name}</div>`}</div>`;
 const seen = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
 }));

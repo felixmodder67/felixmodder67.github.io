@@ -139,6 +139,9 @@ function draw(open) {
     rows(); d.append(box);
     text('YouTube video link', 'video');
     const pic = make('input'); pic.type = 'file'; pic.accept = 'image/*';
+    const shape = make('select'); shape.add(new Option('Wide (16:9)', 'wide')); shape.add(new Option('Square (1:1)', 'square'));
+    shape.value = m.shape || 'wide';
+    field('Picture shape', shape, () => m.shape = shape.value);
     field('New picture', pic, async () => { m.photo = await shrink(pic.files[0]); say('Picture ready. Tap Save changes.'); });
     const del = make('button'); del.className = 'red'; del.textContent = 'Delete mod';
     del.onclick = () => { if (confirm(`Delete ${m.name || 'this mod'}?`)) { mods.splice(i, 1); draw(); say('Tap Save changes to finish.'); } };
