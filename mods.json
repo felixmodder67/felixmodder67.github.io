@@ -336,5 +336,27 @@
   ],
   "added": "2026-12-23T04:22:42.261Z",
   "cat": "PLUGIN"
+ },
+ {
+  "cat": "PLUGIN",
+  "id": "npchelmetflx-v1-1-0",
+  "name": "[⚒️] NpcHelmetFLX v1.1.0",
+  "desc": "ALL RIDERS ON GTA SA CAN WEAR HELMET AND CJ  ALSO",
+  "features": [
+   "- FEUTURES",
+   "🔹NPC RIDER WEAR RANDOM HELMET",
+   "🔹CJ CAN WEAR HELMET  ALSO",
+   "🔹CONFIGURATION INI",
+   "🔹CHANCES OF WEARING 75% YES & 25% NO",
+   "🔹WORKING ON ALL ANDROID",
+   "🔹SUPPORT 64BIT & 32BIT",
+   "🔹REQUIRE GTA SA AML VERSION 2.00 & 2.10"
+  ],
+  "link": "",
+  "video": "",
+  "img": "npchelmetflx-v1-1-0-1798073353555.jpg",
+  "links": [],
+  "upcoming": true,
+  "added": "2026-12-24T00:49:16.123Z"
  }
 ]
