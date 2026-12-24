@@ -340,7 +340,7 @@
  {
   "cat": "PLUGIN",
   "id": "npchelmetflx-v1-1-0",
-  "name": "[⚒️] NpcHelmetFLX v1.1.0",
+  "name": "NpcHelmetFLX v1.1.0",
   "desc": "ALL RIDERS ON GTA SA CAN WEAR HELMET AND CJ  ALSO",
   "features": [
    "- FEUTURES",
@@ -352,11 +352,16 @@
    "🔹SUPPORT 64BIT & 32BIT",
    "🔹REQUIRE GTA SA AML VERSION 2.00 & 2.10"
   ],
-  "link": "",
-  "video": "",
+  "link": "https://modsfire.com/n7Q62KymIXrH3Xm",
+  "video": "https://youtu.be/3rAPlbPgorA",
   "img": "npchelmetflx-v1-1-0-1798073353555.jpg",
-  "links": [],
-  "upcoming": true,
-  "added": "2026-12-24T00:49:16.123Z"
+  "links": [
+   {
+    "label": "PLUGIN",
+    "url": "https://modsfire.com/n7Q62KymIXrH3Xm"
+   }
+  ],
+  "upcoming": false,
+  "added": "2026-12-24T01:53:49.919Z"
  }
 ]
