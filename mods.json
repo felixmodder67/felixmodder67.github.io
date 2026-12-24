@@ -363,5 +363,20 @@
   ],
   "upcoming": false,
   "added": "2026-12-24T01:53:49.919Z"
+ },
+ {
+  "cat": "PLUGIN",
+  "id": "sagta6policesystemflx-v1-1-0",
+  "name": "[⚒️] SaGta6PoliceSystemFLX v1.1.0",
+  "desc": "Makes Police System Of Gta Sa Become Like On Gta 6",
+  "features": [
+   "⚒️SOON"
+  ],
+  "link": "",
+  "video": "",
+  "img": "sagta6policesystemflx-v1-1-0-1798081758614.jpg",
+  "links": [],
+  "upcoming": true,
+  "added": "2026-12-24T03:09:21.148Z"
  }
 ]
