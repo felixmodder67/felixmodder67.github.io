@@ -11,5 +11,7 @@
  "dlbase": "974",
  "paypal": "https://www.paypal.me/FelixCaitomFB",
  "qr": "paypal-qr-1798013619483.png",
- "dlat": 260
+ "dlat": 260,
+ "vbase": "2867",
+ "vat": 2
 }
