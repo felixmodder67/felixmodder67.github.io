@@ -41,11 +41,11 @@ let mods = [], sha, saved = {};
 let old = new WeakMap();
 const urls = m => (m.links ?? (m.link ? [{url: m.link}] : [])).map(l => [(l.label || '').trim(), (l.url || '').trim()]).filter(l => l[1]);
 const released = m => !m.upcoming && urls(m).length > 0;
-const snap = m => ({out: released(m), sig: JSON.stringify([m.name, m.desc, (m.features || []).map(f => f.trim()).filter(Boolean), urls(m), m.video || '', m.img || '', !!m.upcoming])});
+const snap = m => ({out: released(m), sig: JSON.stringify([m.name, m.desc, (m.features || []).map(f => f.trim()).filter(Boolean), urls(m), m.video || '', m.img || '', !!m.upcoming, m.sec || 'sa', m.game || '', m.creator || '', m.req || ''])});
 const remember = () => old = new WeakMap(mods.map(m => [m, snap(m)]));
 const day = t => new Date(t).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
-let site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png', dlbase:'855'}, siteSha, logo, qr;
-const titles = {name:'Website name', title:'Big title', credit:'Line under the title', about:'Description', heading:'Mods section title', requirements:'Requirements', footer:'Bottom text', paypal:'PayPal.me link'};
+let site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', otherHeading:'OTHER GAMES MODS FROM OVER THE WORLD', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png', dlbase:'855'}, siteSha, logo, qr;
+const titles = {name:'Website name', title:'Big title', credit:'Line under the title', about:'Description', heading:'Mods section title', otherHeading:'Other games section title', requirements:'Requirements', footer:'Bottom text', paypal:'PayPal.me link'};
 let shown = 0, newTotal = null;
 const num = v => parseInt(String(v ?? '').replace(/\D/g, ''), 10) || 0;
 const getHits = () => fetch('https://abacus.jasoncameron.dev/get/felixmodder67-flxmods/downloads', {cache:'no-store'})
@@ -106,7 +106,16 @@ function draw(open) {
     text('Name', 'name'); text('Short description', 'desc');
     const cat = make('select'); for (const c of ['MODPACK', 'PLUGIN', 'CLEO']) cat.add(new Option(c));
     cat.value = m.cat || 'PLUGIN';
-    field('Section', cat, () => m.cat = cat.value);
+    field('Category (GTA SA only)', cat, () => m.cat = cat.value);
+    const sec = make('select'); sec.add(new Option('GTA SA', 'sa')); sec.add(new Option('Other games', 'other'));
+    sec.value = m.sec || 'sa';
+    const extra = make('div');
+    for (const [title, k] of [['Game name (example: Minecraft)', 'game'], ['Original creator (credit)', 'creator'], ['Requirements for this mod', 'req']]) {
+      const l = make('label'), el = make('input'); l.textContent = title; el.value = m[k] || ''; el.oninput = () => m[k] = el.value; l.append(el); extra.append(l);
+    }
+    const toggle = () => { extra.hidden = sec.value !== 'other'; cat.parentElement.hidden = sec.value === 'other'; };
+    field('Website section', sec, () => { m.sec = sec.value; toggle(); });
+    d.append(extra); toggle();
     const soon = make('input'); soon.type = 'checkbox'; soon.checked = !!m.upcoming;
     field('Upcoming (not finished yet) ', soon, () => m.upcoming = soon.checked);
     const area = make('textarea'); area.rows = 5; area.value = (m.features || []).join('\n');
@@ -170,7 +179,7 @@ $('save').onclick = async () => {
       if (!m.id) {
         const base = m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mod';
         let id = base, n = 2;
-        while (['mods','socials','home','page','list','q','logo'].includes(id) || mods.some(x => x.id === id)) id = `${base}-${n++}`;
+        while (['other','otherlist','mods','socials','home','page','list','q','logo'].includes(id) || mods.some(x => x.id === id)) id = `${base}-${n++}`;
         m.id = id;
       }
       m.features = (m.features || []).map(f => f.trim()).filter(Boolean);
