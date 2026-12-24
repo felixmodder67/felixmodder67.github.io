@@ -81,9 +81,9 @@ dialog h2{margin:0 0 12px}
 dialog img{display:block;width:100%;max-height:55vh;object-fit:contain;margin:0 0 12px}
 dialog [hidden]{display:none}
 dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24px;border:2px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
-.hero #total,.hero #visits{display:inline-block;margin:6px 8px 0 0;padding:8px 18px;border-radius:6px;background:#fff;color:var(--deep);font-weight:600}
-.hero #total[hidden],.hero #visits[hidden]{display:none}
-#total b,#visits b{font:italic 800 1.8rem/1.2 Saira,'Arial Narrow',sans-serif;margin-right:10px}
+.hero #total,.hero #visits,.hero #trust{display:inline-block;margin:6px 8px 0 0;padding:8px 18px;border-radius:6px;background:#fff;color:var(--deep);font-weight:600}
+.hero #total[hidden],.hero #visits[hidden],.hero #trust[hidden]{display:none}
+#total b,#visits b,#trust b{font:italic 800 1.8rem/1.2 Saira,'Arial Narrow',sans-serif;margin-right:10px}
 .tag{display:inline-block;margin:0;padding:6px 14px;border-radius:6px;background:var(--deep);color:#fff}
 .sec{margin:24px 0 0;padding:8px 14px;border-radius:6px;background:var(--deep);color:#fff}
 .shot{position:relative;overflow:hidden}
@@ -93,6 +93,9 @@ dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24p
 #otherList .sec{text-transform:uppercase}
 .newtag{display:table;position:relative;z-index:2;margin:0 0 6px;padding:3px 10px;border-radius:5px;background:#d60000;color:#fff;font-size:.85rem;font-weight:800}
 .card .newtag{margin:6px}
+#stars{display:flex;justify-content:center}
+#stars button{border:0;background:none;padding:4px 6px;font-size:2.6rem;line-height:1.2;color:#c3cfe0;cursor:pointer}
+#stars button:hover,#stars button:focus-visible,#stars button:has(~ button:hover){color:#ffb000}
 </style>
 </head>
 <body>
@@ -112,6 +115,7 @@ dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24p
 <p data-t="about">Police work, jeepney routes, zombies and more, made by FelixModder.</p>
 <p id="total" hidden></p>
 <p id="visits" hidden></p>
+<p id="trust" hidden></p>
 </div></section>
 <main>
 <nav class="jump" aria-label="Sections"><a href="#mods">GTA SA Mods</a><a href="#other">Other Games Mods</a></nav>
@@ -129,6 +133,12 @@ dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24p
 <footer>
 <p data-t="footer">Made by FelixModder</p>
 </footer>
+<dialog id="rateBox" aria-labelledby="rateTitle">
+<h2 id="rateTitle">Rate FLX Mods Website</h2>
+<div id="stars"><button type="button" value="1" aria-label="1 star">★</button><button type="button" value="2" aria-label="2 stars">★</button><button type="button" value="3" aria-label="3 stars">★</button><button type="button" value="4" aria-label="4 stars">★</button><button type="button" value="5" aria-label="5 stars">★</button></div>
+<p id="rateMsg" role="status"></p>
+<form method="dialog"><button autofocus>Close</button></form>
+</dialog>
 <dialog id="donateBox" aria-labelledby="donateTitle">
 <h2 id="donateTitle">Donate via PayPal</h2>
 <img id="qr" alt="PayPal QR code" hidden>
@@ -234,6 +244,41 @@ count('get');
 let visited = false;
 try { visited = !!localStorage.getItem('flxVisited'); } catch {}
 count(visited ? 'get' : 'hit', 'visits');
+// RATING: lalabas sa unang bisita at pagbalik galing sa download link, hanggang makapag-rate
+const recall = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const remember = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const rating = (op, n) => fetch(`https://abacus.jasoncameron.dev/${op}/felixmodder67-flxmods/rate${n}`, {cache:'no-store', keepalive:true})
+  .then(r => r.ok ? r.json() : op === 'get' && r.status === 404 ? {value:0} : Promise.reject())
+  .then(d => d.value);
+const trust = () => Promise.all([1,2,3,4,5].map(n => rating('get', n))).then(v => {
+  const all = v.reduce((a, b) => a + b, 0), sum = v.reduce((a, b, i) => a + b * (i + 1), 0);
+  $('trust').innerHTML = `<b>★ ${all ? (sum / all).toFixed(1) : '–'}</b>Trust ratings (${all.toLocaleString('en-US')})`;
+  $('trust').hidden = false;
+}).catch(() => {});
+function askRate(){
+  if (recall('flxRated') || document.querySelector('dialog[open]')) return;
+  $('rateMsg').textContent = '';
+  $('rateBox').showModal();
+}
+$('stars').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const all = [...$('stars').children];
+  all.forEach(x => x.disabled = true);
+  rating('hit', b.value).then(() => {
+    remember('flxRated', '1'); $('rateMsg').textContent = 'Thank you for rating!';
+    trust(); setTimeout(() => $('rateBox').close(), 1200);
+  }).catch(() => { $('rateMsg').textContent = 'Not saved. Please try again.'; all.forEach(x => x.disabled = false); });
+});
+$('rateBox').addEventListener('close', () => remember('flxAskRate', ''));
+$('page').addEventListener('click', e => {
+  const a = e.target.closest('.dl a');
+  if (a && !a.href.includes('play.google.com')) remember('flxAskRate', '1');
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && recall('flxAskRate')) askRate(); });
+trust();
+if (recall('flxAskRate')) askRate();
+else if (!visited) setTimeout(askRate, 2000);
 function paint(){
   total();
   const pay = (site.paypal || '').trim();
