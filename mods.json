@@ -491,5 +491,20 @@
   ],
   "shape": "square",
   "added": "2026-12-25T05:19:16.958Z"
+ },
+ {
+  "cat": "PLUGIN",
+  "id": "convoyprotectionflx-v1-1-0",
+  "name": "[🛠] ConvoyProtectionFLX v1.1.0",
+  "desc": "YOU CAN FREELY SETUP YOURS CONVOYS & BODYGUARD",
+  "features": [
+   "🛠SOON"
+  ],
+  "link": "",
+  "video": "",
+  "img": "convoyprotectionflx-v1-1-0-1798194603864.jpg",
+  "links": [],
+  "upcoming": true,
+  "added": "2026-12-25T10:30:06.903Z"
  }
 ]
