@@ -107,7 +107,7 @@ function draw(open) {
     const field = (title, el, on) => { const l = make('label'); l.textContent = title; el.oninput = on; l.append(el); d.append(l); };
     const text = (title, k) => { const el = make('input'); el.value = m[k] || ''; field(title, el, () => m[k] = el.value); };
     text('Name', 'name'); text('Short description', 'desc');
-    const cat = make('select'); for (const c of ['MODPACK', 'PLUGIN', 'CLEO']) cat.add(new Option(c));
+    const cat = make('select'); for (const c of ['MODPACK', 'PLUGIN', 'CLEO', '3D MODELS']) cat.add(new Option(c));
     cat.value = m.cat || 'PLUGIN';
     field('Category (GTA SA only)', cat, () => m.cat = cat.value);
     const sec = make('select'); sec.add(new Option('GTA SA', 'sa')); sec.add(new Option('Other games', 'other'));
