@@ -397,5 +397,23 @@
   "added": "2026-12-24T07:54:58.453Z",
   "updated": "2026-12-24T10:33:02.815Z",
   "shape": "wide"
+ },
+ {
+  "cat": "MODPACK",
+  "id": "lspd-vehicle-pack-remaps-by-flx-mods",
+  "name": "LSPD VEHICLE PACK + REMAPS - BY FLX MODS",
+  "desc": "LOS SANTOS POLICE VEHICLE PACK, DFF, TEXTURE INSIDE ⚠️THIS VEHICLES I USE IS FROM PORTUGUESE CREATOR @SAPMODS I'M JUST RE TEXTURE INTO LSPD VERSION 💙",
+  "features": [
+   "🔹LSPD VEHICLES",
+   "🔹COMPLETE VEHICLE PACK",
+   "🔹WIZARD SETTINGS GUIDE",
+   "🔹35+ REMAPS SKINS",
+   "🔹GIROFLEX JSON"
+  ],
+  "link": "",
+  "video": "",
+  "img": "lspd-vehicle-pack-remaps-by-flx-mods-1798174673968.jpg",
+  "links": [],
+  "added": "2026-12-25T04:57:56.551Z"
  }
 ]
