@@ -450,7 +450,7 @@
  {
   "cat": "3D MODELS",
   "id": "mdt-3d-model-dff-txd",
-  "name": "MDT 3D MODEL - DFF + TXD",
+  "name": "🚔💻POLICE MDT 3D MODEL ",
   "desc": "🚔POLICE MDT 💻",
   "features": [
    "🔹CAN BE HELD BY HAND",
@@ -467,6 +467,29 @@
    }
   ],
   "shape": "square",
-  "added": "2026-12-25T05:13:31.264Z"
+  "added": "2026-12-25T05:13:31.264Z",
+  "updated": "2026-12-25T05:19:14.164Z"
+ },
+ {
+  "cat": "3D MODELS",
+  "id": "police-citation-note-pad-3d-model-dff-txd",
+  "name": "🚔📋POLICE CITATION NOTE PAD 3D MODEL - DFF + TXD",
+  "desc": "POLICE CITATION NOTE PAD 3D MODEL",
+  "features": [
+   "🔹HANDED CITATION NOTE PAD",
+   "🔹DFF + TXD",
+   "🔹WIZARD SETTINGS GUIDE"
+  ],
+  "link": "https://modsfire.com/bxIFdmdR2eGrPhM",
+  "video": "",
+  "img": "police-citation-note-pad-3d-model-dff-txd-1798175954165.jpg",
+  "links": [
+   {
+    "label": "MDT ZIP",
+    "url": "https://modsfire.com/bxIFdmdR2eGrPhM"
+   }
+  ],
+  "shape": "square",
+  "added": "2026-12-25T05:19:16.958Z"
  }
 ]
