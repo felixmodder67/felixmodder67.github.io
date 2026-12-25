@@ -446,5 +446,27 @@
   "game": "GTA SA: + AML",
   "req": "SUBSCRIBE LANG BRO 🇵🇭",
   "added": "2026-12-25T05:04:45.330Z"
+ },
+ {
+  "cat": "3D MODELS",
+  "id": "mdt-3d-model-dff-txd",
+  "name": "MDT 3D MODEL - DFF + TXD",
+  "desc": "🚔POLICE MDT 💻",
+  "features": [
+   "🔹CAN BE HELD BY HAND",
+   "🔹HIGH QUALITY TEXTURE",
+   "🔹DFF + TXD"
+  ],
+  "link": "https://modsfire.com/l0WDQtPpGIX08xE",
+  "video": "",
+  "img": "mdt-3d-model-dff-txd-1798175608991.jpg",
+  "links": [
+   {
+    "label": "MDT ZIP",
+    "url": "https://modsfire.com/l0WDQtPpGIX08xE"
+   }
+  ],
+  "shape": "square",
+  "added": "2026-12-25T05:13:31.264Z"
  }
 ]
