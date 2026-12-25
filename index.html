@@ -46,6 +46,7 @@ img.cover{display:block;width:100%;height:auto;padding:0;object-fit:cover}
 .cover.sq{aspect-ratio:1}
 #page .cover.sq{max-width:480px}
 .btn{display:inline-block;padding:13px 26px;border-radius:6px;font-weight:600;text-decoration:none;background:linear-gradient(#0060f0,#0050b0);color:#fff}
+.btn.yt{display:table;margin:14px 0;padding:8px 14px;font-size:.85rem}
 .soon{background:none;color:var(--mute);border:2px dashed var(--line)}
 footer{text-align:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .dl{display:flex;flex-direction:column;gap:10px;margin-bottom:10px;text-align:center}
@@ -195,7 +196,7 @@ function video(m){
   const url = (m.video || '').trim();
   const id = url.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})/)?.[1];
   const box = (cls, href, inner) => `<a class="vid ${cls}" href="${href}" target="_blank" rel="noopener">${inner}</a>`;
-  if (!url) return box('novid', channel, '<b>NO VIDEO</b><small>Tap to visit my YouTube channel</small>');
+  if (!url) return `<a class="btn yt" href="${channel}" target="_blank" rel="noopener">VISIT TO FLXMODS YT</a>`;
   if (!id) return box('novid', url, '<b>WATCH VIDEO</b>');
   return box('', url, `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="Watch the ${m.name} video"><span aria-hidden="true">▶\uFE0E</span>`);
 }
