@@ -122,7 +122,7 @@ dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24p
 <div id="list"></div>
 <h2>Upcoming Mods</h2>
 <div class="grid" id="soonList"></div>
-<h2 id="other" class="world" data-t="otherHeading">OTHER GAMES MODS FROM OVER THE WORLD</h2>
+<h2 id="other" class="world" data-t="otherHeading">WORKS BY OTHER MODDERS</h2>
 <div id="otherList"></div>
 </main>
 </div>
@@ -147,7 +147,7 @@ let mods = [
  {id:'zombie', name:'Zombie Mod', desc:'Zombies and a total blackout.', features:['Zombies on the map','Total blackout'], link:'', video:'', img:'zombie.png'},
  {id:'radargun', name:'RadarGun', desc:'Check how fast vehicles are going.', features:['Radar gun that reads vehicle speed'], link:'', video:'', img:'radargun.png'}
 ];
-const site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', otherHeading:'OTHER GAMES MODS FROM OVER THE WORLD', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png', dlbase:'855'};
+const site = {name:'FLX Mods', title:'GTA SA ANDROID MODS', credit:'MODS WORK BY FLXMODS', about:'Police work, jeepney routes, zombies and more, made by FelixModder.', heading:'All mods', otherHeading:'WORKS BY OTHER MODDERS', requirements:'GTA San Andreas for Android with AML.', footer:'Made by FelixModder', logo:'logo.png', dlbase:'855'};
 const $ = id => document.getElementById(id);
 const isNew = m => !isUp(m) && Date.now() - stamp(m) < 864e5; // 1 araw lang ang NEW MOD
 const cover = m => `<div class="shot">${isNew(m) ? '<b class="newtag">NEW MOD</b>' : ''}${m.img ? `<img class="cover${m.shape === 'square' ? ' sq' : ''}" src="${m.img}" alt="${m.name}">` : `<div class="cover${m.shape === 'square' ? ' sq' : ''}">${m.name}</div>`}</div>`;
@@ -182,7 +182,7 @@ function list(){
   $('list').innerHTML = CATS.map(c => `<h2 class="sec">${c}</h2><div class="grid">${out.filter(m => !isOther(m) && catOf(m) === c).map(card).join('') || none(c === '3D MODELS' ? 'No 3D MODELS yet.' : `No ${c} mods yet.`)}</div>`).join('');
   const games = new Map();
   out.filter(isOther).forEach(m => { const k = gameOf(m).toLowerCase(); games.set(k, [...(games.get(k) || []), m]); });
-  $('otherList').innerHTML = [...games.keys()].sort().map(k => `<h3 class="sec">${gameOf(games.get(k)[0])}</h3><div class="grid">${games.get(k).map(card).join('')}</div>`).join('') || none('No other game mods yet.');
+  $('otherList').innerHTML = [...games.keys()].sort().map(k => `<h3 class="sec">${gameOf(games.get(k)[0])}</h3><div class="grid">${games.get(k).map(card).join('')}</div>`).join('') || none('No works by other modders yet.');
   $('soonList').innerHTML = found.filter(isUp).map(card).join('') || none('No upcoming mods yet.');
   document.querySelectorAll('.card').forEach(c => seen.observe(c));
 }
