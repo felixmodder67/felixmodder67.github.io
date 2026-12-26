@@ -545,5 +545,20 @@
    }
   ],
   "added": "2026-12-26T02:21:01.677Z"
+ },
+ {
+  "cat": "PLUGIN",
+  "id": "gtavipeddensityflx-v1-1-0",
+  "name": "[⚒️] GtaVIPedDensityFLX v1.1.0",
+  "desc": "MAKES THE PEDESTRIAN OF GTA SA BECOMES MORE PED LIKE ON GTA 6",
+  "features": [
+   "[⚒️] SOON"
+  ],
+  "link": "",
+  "video": "",
+  "img": "gtavipeddensityflx-v1-1-0-1798287745614.jpg",
+  "links": [],
+  "upcoming": true,
+  "added": "2026-12-26T12:22:28.062Z"
  }
 ]
