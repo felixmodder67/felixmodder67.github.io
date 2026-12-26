@@ -1,0 +1,41 @@
+// Popup: Subscribe sa FLX Mods YouTube
+(() => {
+  const CHANNEL = 'https://youtube.com/@felixmodder67'; // dito palitan kung magbago ang link
+  const android = /Android/i.test(navigator.userAgent);
+  // Android: diretso sa YouTube app; kung walang app, sa browser
+  const href = android
+    ? `intent://${CHANNEL.replace('https://', '')}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(CHANNEL)};end`
+    : CHANNEL;
+
+  const css = document.createElement('style');
+  css.textContent = `
+#flxsub{box-sizing:border-box;width:min(90vw,340px);border:0;border-radius:14px;padding:24px 20px;text-align:center;background:#fff;color:#0b1f3f;font:600 17px/1.4 Barlow,system-ui,sans-serif}
+#flxsub *{box-sizing:border-box}
+#flxsub::backdrop{background:#0b1f3fcc}
+#flxsub .play{width:72px;height:50px;margin:0 auto 14px;border-radius:12px;display:grid;place-items:center;background:#e00;color:#fff;font-size:24px}
+#flxsub h2{margin:0 0 18px;font:italic 800 1.4rem/1.25 Saira,'Arial Narrow',sans-serif;outline:0}
+#flxsub a,#flxsub button{display:block;width:100%;margin:10px 0 0;padding:13px;border-radius:8px;font:inherit;text-decoration:none;cursor:pointer}
+#flxsub a{border:2px solid #e00;background:#e00;color:#fff}
+#flxsub button{border:2px solid #cfe0f7;background:#fff;color:#0b1f3f}`;
+  document.head.append(css);
+
+  const box = document.createElement('dialog');
+  box.id = 'flxsub';
+  box.setAttribute('aria-labelledby', 'flxsubTitle');
+  box.innerHTML = `<div class="play" aria-hidden="true">▶\uFE0E</div>
+<h2 id="flxsubTitle" tabindex="-1" autofocus>SUBSCRIBE TO FLX MODS YOUTUBE CHANNEL</h2>
+<a href="${href}"${android ? '' : ' target="_blank" rel="noopener"'}>SUBSCRIBE NOW</a>
+<button type="button">NEXT TIME</button>`;
+  document.body.append(box);
+
+  const show = () => { if (!box.open) box.showModal(); };
+  box.querySelector('button').onclick = () => box.close();
+  box.querySelector('a').onclick = () => setTimeout(() => box.close(), 100);
+
+  show(); // kada open ng page
+  addEventListener('pageshow', e => { if (e.persisted) show(); }); // pag bumalik gamit Back
+
+  // Kada lipat sa mod page o balik sa main page
+  const view = url => { const h = new URL(url).hash.slice(1); return ['', 'mods', 'other'].includes(h) ? 'home' : h; };
+  addEventListener('hashchange', e => { if (view(e.oldURL) !== view(e.newURL)) show(); });
+})();

@@ -97,6 +97,7 @@ ${m.img ? `<img src="${esc(m.img)}" alt="${esc(clean)}">` : ''}
 <a class="btn" href="./#${esc(m.id)}">${released(m) ? 'Download' : 'View'} ${esc(clean)}</a>
 ${m.video ? `<a class="btn" href="${esc(m.video)}">Watch ${esc(clean)} on YouTube</a>` : ''}
 <h2>Features</h2><ul>${(m.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+<script src="popup.js" defer><\/script>
 </body></html>
 `;
 }
