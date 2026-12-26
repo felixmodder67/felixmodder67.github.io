@@ -3,18 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FLX Mods</title>
-<meta name="description" content="GTA SA Android mods by FelixModder: plugins, modpacks, CLEO and more.">
+<title>FLX Mods | GTA SA Android Mods Download</title>
+<meta name="description" content="Download GTA SA mods for Android by FLX Mods (FelixModder): GTA San Andreas AML plugins, CLEO mods, 3D models, modpacks, police mods, LSPDFR, vehicles and skins. 32-bit and 64-bit.">
+<meta name="keywords" content="GTA SA mods, GTA SA Android mods, GTA San Andreas mods, GTA SA mobile mods, AML plugins, CLEO mods Android, GTA SA modpack, LSPDFR Android, GTA SA police mod, police vehicle pack, GTA SA skins, DFF TXD, GTA SA 64 bit mods, GTA PH mods, FLX Mods, FelixModder">
+<link rel="canonical" href="https://felixmodder67.github.io/">
+<meta property="og:site_name" content="FLX Mods">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FLX Mods","alternateName":["FLXMODS","FelixModder"],"url":"https://felixmodder67.github.io/"}</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://felixmodder67.github.io/">
 <meta property="og:title" content="FLX MODS | GTA SA Android Mods">
-<meta property="og:description" content="GTA SA Android mods by FelixModder: plugins, modpacks, CLEO and more.">
+<meta property="og:description" content="GTA SA Android mods by FelixModder: plugins, modpacks, CLEO, 3D models and more.">
 <meta property="og:image" content="https://felixmodder67.github.io/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A download site for FLX Mods, GTA San Andreas mods for Android, with a second section for mods of other games. Visitors search the mod cards, open a page for each mod with its own cover picture, features, download buttons and YouTube link, and follow on YouTube, TikTok and Discord. White and blue styling, social links at the top, with falling snow and animated cards.">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48 96x96">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Saira:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--card:#fff;--ink:#0b1f3f;--mute:#4f5b6e;--line:#cfe0f7;--blue:#0060f0;--deep:#0050b0;color-scheme:light}
@@ -242,13 +248,13 @@ function paint(){
   $('paypal').hidden = !pay; if (pay) $('paypal').href = /^https?:\/\//i.test(pay) ? pay : 'https://' + pay;
   $('donate').hidden = !site.qr && !pay;
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = site[el.dataset.t] ?? '');
-  $('logo').src = document.querySelector('link[rel=icon]').href = site.logo;
+  $('logo').src = site.logo;
   $('logo').alt = site.name;
 }
 function route(){
   const h = location.hash.slice(1), m = mods.find(x => x.id === h);
   $('home').hidden = !!m; $('page').hidden = !m;
-  document.title = m ? m.name + ' | ' + site.name : site.name;
+  document.title = m ? m.name + ' | ' + site.name : 'FLX Mods | GTA SA Android Mods Download';
   if (m) $('page').innerHTML = `<p><a href="#${isOther(m) ? 'other' : 'mods'}">Back to all mods</a></p>${cover(m)}<h1>${m.name}</h1><p class="tag">${isOther(m) ? `Game: <b>${gameOf(m)}</b>` : `Category: <b>${catOf(m)}</b>`}</p>${isOther(m) && m.creator ? `<p>Original creator: <b>${m.creator}</b></p>` : ''}<p>${m.desc}</p><p class="date">${dates(m)}</p>` +
     downloads(m) + video(m) +
     `<h2>Features</h2><ul>${m.features.map(f => `<li>${f}</li>`).join('')}</ul>` +
