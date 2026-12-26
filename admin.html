@@ -59,9 +59,9 @@ $('repo').value = saved.repo || (host.endsWith('.github.io') ? `${host.split('.'
 $('token').value = saved.token || '';
 $('keep').checked = !!saved.token;
 
-async function gh(path, body) {
+async function gh(path, body, method) {
   const r = await fetch(`https://api.github.com/repos/${$('repo').value.trim()}${path}`, {
-    method: body ? 'PUT' : 'GET', cache: 'no-store',
+    method: method || (body ? 'PUT' : 'GET'), cache: 'no-store',
     headers: {Authorization: `Bearer ${$('token').value.trim()}`, Accept: 'application/vnd.github+json'},
     body: body && JSON.stringify(body)
   });
@@ -70,6 +70,54 @@ async function gh(path, body) {
 }
 const toB64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
 const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')), c => c.charCodeAt(0)));
+
+// Search pages: isang totoong page bawat mod + sitemap, para makita ng Google
+const BASE = 'https://felixmodder67.github.io/';
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function modPage(m) {
+  const other = m.sec === 'other', game = other ? (m.game || 'Game') : 'GTA SA Android';
+  const clean = m.name.replace(/\[[^\]]*\]|\bv\d+(\.\d+)+/gi, '').replace(/[^\p{L}\p{N}+&()\- ]/gu, '').replace(/\s+/g, ' ').trim() || m.name;
+  const alias = clean.replace(/gta6/i, 'GtaVI'), aka = alias !== clean ? ` (${esc(alias)})` : '';
+  const title = esc(`${clean} | ${game} Mod Download - FLX Mods`);
+  const desc = esc(Array.from(`Download ${clean}, a ${game} mod: ${m.desc || ''}`).slice(0, 160).join(''));
+  const url = `${BASE}mod-${m.id}.html`, img = BASE + (m.img || 'preview.jpg');
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${esc(img)}">
+<link rel="icon" href="/favicon.ico">
+<style>body{margin:0 auto;max-width:640px;padding:16px;font:17px/1.55 system-ui,sans-serif;background:#fff;color:#0b1f3f}img{width:100%;height:auto;border-radius:10px}.btn{display:block;text-align:center;margin:10px 0;padding:13px;border-radius:6px;background:#0060f0;color:#fff;font-weight:600;text-decoration:none}</style></head>
+<body><p><a href="./">FLX Mods: all mods</a></p>
+<h1>${esc(clean)}</h1>
+${m.img ? `<img src="${esc(m.img)}" alt="${esc(clean)}">` : ''}
+<p>${esc(m.desc)}</p>
+<p><b>${esc(m.name)}</b>${aka} is a ${esc(game)} mod on FLX Mods (FelixModder)${m.creator ? `, created by ${esc(m.creator)}` : ''}.</p>
+<a class="btn" href="./#${esc(m.id)}">${released(m) ? 'Download' : 'View'} ${esc(clean)}</a>
+${m.video ? `<a class="btn" href="${esc(m.video)}">Watch ${esc(clean)} on YouTube</a>` : ''}
+<h2>Features</h2><ul>${(m.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+</body></html>
+`;
+}
+async function blobSha(t) {
+  const b = new TextEncoder().encode(t), head = new TextEncoder().encode(`blob ${b.length}\0`);
+  const all = new Uint8Array(head.length + b.length); all.set(head); all.set(b, head.length);
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-1', all))].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function publishPages() {
+  const files = {};
+  for (const m of mods) files[`mod-${m.id}.html`] = modPage(m);
+  const urlTag = m => { const d = (m.updated || m.added || '').slice(0, 10); return `<url><loc>${BASE}mod-${m.id}.html</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; };
+  files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${BASE}</loc></url>\n${mods.map(urlTag).join('\n')}\n</urlset>\n`;
+  const have = Object.fromEntries((await gh('/contents')).map(f => [f.name, f.sha]));
+  for (const [name, text] of Object.entries(files)) {
+    if (have[name] === await blobSha(text)) continue; // walang nagbago
+    say(`Making search page: ${name}`);
+    await gh(`/contents/${name}`, {message: `Search page ${name}`, content: toB64(text), sha: have[name]});
+  }
+  for (const name in have) if (/^mod-.*\.html$/.test(name) && !files[name]) await gh(`/contents/${name}`, {message: `Remove ${name}`, sha: have[name]}, 'DELETE');
+}
 
 async function shrink(file, type = 'image/jpeg') {
   const b = await createImageBitmap(file), k = Math.min(1, 1280 / b.width), c = make('canvas');
@@ -216,7 +264,7 @@ $('save').onclick = async () => {
       site.qr = name; qr = null;
     }
     const s = await gh('/contents/site.json', {message: 'Update website text', content: toB64(JSON.stringify(site, null, 1)), sha: siteSha});
-    siteSha = s.content.sha; newTotal = newVisits = null; say('Saved. Your website updates in 1–2 minutes.');
+    siteSha = s.content.sha; await publishPages(); newTotal = newVisits = null; say('Saved. Your website updates in 1–2 minutes.');
   } catch (e) { say(e.message); }
   $('save').disabled = false;
 };

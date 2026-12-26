@@ -135,6 +135,7 @@ dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24p
 <main id="page" hidden></main>
 <footer>
 <p data-t="footer">Made by FelixModder</p>
+<details><summary>All mod pages</summary><p id="pages"></p></details>
 </footer>
 <dialog id="donateBox" aria-labelledby="donateTitle">
 <h2 id="donateTitle">Donate via PayPal</h2>
@@ -189,6 +190,7 @@ function list(){
   const games = new Map();
   out.filter(isOther).forEach(m => { const k = gameOf(m).toLowerCase(); games.set(k, [...(games.get(k) || []), m]); });
   $('otherList').innerHTML = [...games.keys()].sort().map(k => `<h3 class="sec">${gameOf(games.get(k)[0])}</h3><div class="grid">${games.get(k).map(card).join('')}</div>`).join('') || none('No works by other modders yet.');
+  $('pages').innerHTML = mods.map(m => `<a href="mod-${m.id}.html">${m.name}</a>`).join(' · ');
   $('soonList').innerHTML = found.filter(isUp).map(card).join('') || none('No upcoming mods yet.');
   document.querySelectorAll('.card').forEach(c => seen.observe(c));
 }
