@@ -579,16 +579,29 @@
  {
   "cat": "PLUGIN",
   "id": "multiremapflx-v1-1-0",
-  "name": "[🛠] MultiRemapFLX v1.1.0",
+  "name": "MultiRemapFLX v1.1.0",
   "desc": "YOU CAN CHANGE YOUR VEHICLE OR PED SKINS AND REMAP 🎨",
   "features": [
-   "[🛠]SOON"
+   "- FEUTURES",
+   "‎🔹AML PLUGIN",
+   "‎🔹MULTIREMAP MENU",
+   "‎🔹WORKING ON ANY VEHICLE & PED SKINS",
+   "‎🔹SUPPORT 32BIT & 64BIT",
+   "‎🔹REQUIRE GTA SA AML VERSION 2.00 & 2.10",
+   "‎🔹UNLIMITED REMAP & SKIN LIST",
+   "‎🔹NO CRASH & LAG",
+   "‎"
   ],
-  "link": "",
-  "video": "",
-  "img": "multiremapflx-v1-1-0-1798339216309.jpg",
-  "links": [],
-  "upcoming": true,
-  "added": "2026-12-27T02:40:18.759Z"
+  "link": "https://modsfire.com/qUa7cDSdesQ1OZH",
+  "video": "https://youtu.be/oSky3x5yeq0?si=X5rqDnuE8hb4J4yi",
+  "img": "multiremapflx-v1-1-0-1798345796505.jpg",
+  "links": [
+   {
+    "label": "PLUGIN (⚠️WATCH THE VIDEO FOR GUIDE OF SETTING REMAPS )",
+    "url": "https://modsfire.com/qUa7cDSdesQ1OZH"
+   }
+  ],
+  "upcoming": false,
+  "added": "2026-12-27T04:29:59.234Z"
  }
 ]
