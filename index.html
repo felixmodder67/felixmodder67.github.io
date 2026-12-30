@@ -99,6 +99,7 @@ dialog form button{display:block;margin:12px auto 0;font:inherit;padding:8px 24p
 .jump a{flex:1;text-align:center;padding:12px 6px;border-radius:6px;background:var(--deep);color:#fff;font-weight:600;text-decoration:none}
 .world{margin:40px 0 0;padding-top:20px;border-top:6px solid var(--line)}
 #otherList .sec{text-transform:uppercase}
+#page .dl .date{margin:-4px 0 6px}
 .newtag{display:table;position:relative;z-index:2;margin:0 0 6px;padding:3px 10px;border-radius:5px;background:#d60000;color:#fff;font-size:.85rem;font-weight:800}
 .card .newtag{margin:6px}
 </style>
@@ -162,14 +163,14 @@ const $ = id => document.getElementById(id);
 const isNew = m => !isUp(m) && Date.now() - stamp(m) < 864e5; // 1 araw lang ang NEW MOD
 const cover = m => `<div class="shot">${isNew(m) ? '<b class="newtag">NEW MOD</b>' : ''}${m.img ? `<img class="cover${m.shape === 'square' ? ' sq' : ''}" src="${m.img}" alt="${m.name}">` : `<div class="cover${m.shape === 'square' ? ' sq' : ''}">${m.name}</div>`}</div>`;
 const seen = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  if (e.isIntersecting) { e.target.classList.add('in'); askIn(e.target); seen.unobserve(e.target); }
 }));
 for (let i = 0; i < 35; i++) {
   const f = document.createElement('i'); f.className = 'flake';
   f.style.cssText = `left:${Math.random()*100}%;animation-duration:${4+Math.random()*5}s;animation-delay:-${Math.random()*9}s;scale:${.5+Math.random()}`;
   document.querySelector('.hero').append(f);
 }
-const CATS = ['MODPACK', 'PLUGIN', 'CLEO', '3D MODELS']; // mga section ng mods
+const CATS = ['MODPACK', 'PLUGIN', 'CLEO', '3D MODELS', 'APPLICATION']; // mga section ng mods
 const catOf = m => CATS.includes(m.cat) ? m.cat : 'PLUGIN';
 const NEW_DAYS = 14; // ilang araw mananatili sa New Mods
 const isUp = m => String(m.upcoming) === 'true' || !(m.links?.some(l => l.url) || m.link);
@@ -181,7 +182,13 @@ const dates = m => {
   const a = stamp(m), u = Date.parse(m.updated);
   return [a && `${isUp(m) ? 'Added' : 'Uploaded'} ${day(a)}`, u && `Updated ${day(u)}`].filter(Boolean).join('<br>');
 };
-const card = m => `<a class="card" href="#${m.id}">${cover(m)}<div><h3>${m.name}</h3><p>${m.desc}</p>${isOther(m) ? `<p class="date">Game: ${gameOf(m)}${m.creator ? '<br>By ' + m.creator : ''}</p>` : ''}<p class="date">${dates(m)}</p></div></a>`;
+// download counter bawat button (hindi binibilang ang Play Store)
+const linksOf = m => (m.links?.length ? m.links : [{url: m.link}]).filter(l => l.url);
+const dlKey = (m, i) => `dl-${m.id}`.slice(0, 60) + '-' + i;
+const keyFor = (m, l, i) => l.url.includes('play.google.com') ? '' : dlKey(m, i);
+const keysOf = m => isUp(m) ? [] : linksOf(m).map((l, i) => keyFor(m, l, i)).filter(Boolean);
+const tally = keys => keys.length ? `<p class="date" data-n="${keys.join(' ')}">⬇ … downloads</p>` : '';
+const card = m => `<a class="card" href="#${m.id}">${cover(m)}<div><h3>${m.name}</h3><p>${m.desc}</p>${isOther(m) ? `<p class="date">Game: ${gameOf(m)}${m.creator ? '<br>By ' + m.creator : ''}</p>` : ''}<p class="date">${dates(m)}</p>${tally(keysOf(m))}</div></a>`;
 function list(){
   const q = $('q').value.trim().toLowerCase();
   const found = mods.filter(m => `${m.name} ${isOther(m) ? gameOf(m) : ''}`.toLowerCase().includes(q)).sort((a, b) => stamp(b) - stamp(a));
@@ -189,18 +196,19 @@ function list(){
   const none = text => `<p>${q ? 'No mod matches that name.' : text}</p>`;
   $('newBox').hidden = !fresh.length;
   $('newList').innerHTML = fresh.map(card).join('');
-  $('list').innerHTML = CATS.map(c => `<h2 class="sec">${c}</h2><div class="grid">${out.filter(m => !isOther(m) && catOf(m) === c).map(card).join('') || none(c === '3D MODELS' ? 'No 3D MODELS yet.' : `No ${c} mods yet.`)}</div>`).join('');
+  $('list').innerHTML = CATS.map(c => `<h2 class="sec">${c}</h2><div class="grid">${out.filter(m => !isOther(m) && catOf(m) === c).map(card).join('') || none(c === '3D MODELS' || c === 'APPLICATION' ? `No ${c} yet.` : `No ${c} mods yet.`)}</div>`).join('');
   const games = new Map();
   out.filter(isOther).forEach(m => { const k = gameOf(m).toLowerCase(); games.set(k, [...(games.get(k) || []), m]); });
   $('otherList').innerHTML = [...games.keys()].sort().map(k => `<h3 class="sec">${gameOf(games.get(k)[0])}</h3><div class="grid">${games.get(k).map(card).join('')}</div>`).join('') || none('No works by other modders yet.');
   $('pages').innerHTML = mods.map(m => `<a href="mod-${m.id}.html">${m.name}</a>`).join(' · ');
   $('soonList').innerHTML = found.filter(isUp).map(card).join('') || none('No upcoming mods yet.');
+  showNums();
   document.querySelectorAll('.card').forEach(c => seen.observe(c));
 }
 function downloads(m){
   if (isUp(m)) return '<span class="btn soon">Download coming soon</span>';
-  const links = (m.links?.length ? m.links : [{url: m.link}]).filter(l => l.url);
-  return links.length ? `<div class="dl">${links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label || 'Download on ModsFire'}</a>`).join('')}</div>` : '<span class="btn soon">Download coming soon</span>';
+  const links = linksOf(m);
+  return links.length ? `<div class="dl">${links.map((l, i) => { const k = keyFor(m, l, i); return `<a class="btn" data-k="${k}" href="${l.url}" target="_blank" rel="noopener">${l.label || 'Download on ModsFire'}</a>${tally(k ? [k] : [])}`; }).join('')}</div>` : '<span class="btn soon">Download coming soon</span>';
 }
 const channel = 'https://youtube.com/@felixmodder67';
 function video(m){
@@ -212,6 +220,29 @@ function video(m){
   return box('', url, `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="Watch the ${m.name} video"><span aria-hidden="true">▶\uFE0E</span>`);
 }
 let hits, views;
+const nums = {}, queue = [], asked = new Set(), fixed = new Map();
+// bilang na itinakda mo sa editor + mga download pagkatapos noon
+const shownNum = k => { const l = fixed.get(k); return l && /\d/.test(l.base || '') ? +l.base + Math.max(0, nums[k] - (+l.at || 0)) : nums[k]; };
+function ask(k, first) {
+  const i = queue.indexOf(k);
+  if (i >= 0) { if (first) queue.unshift(...queue.splice(i, 1)); return; }
+  if (asked.has(k)) return;
+  asked.add(k); queue[first ? 'unshift' : 'push'](k);
+}
+function showNums() {
+  document.querySelectorAll('[data-n]').forEach(el => {
+    const keys = el.dataset.n.split(' ');
+    if (!keys.every(k => k in nums)) return;
+    const n = keys.reduce((s, k) => s + shownNum(k), 0);
+    el.textContent = `⬇ ${n.toLocaleString('en-US')} download${n === 1 ? '' : 's'}`;
+  });
+}
+const askIn = (el, first) => el.querySelectorAll('[data-n]').forEach(p => p.dataset.n.split(' ').forEach(k => ask(k, first)));
+// paunti-unti ang kuha para hindi ma-block ng counter service
+setInterval(() => {
+  const k = queue.shift();
+  if (k) api('get', k).then(v => { nums[k] = Math.max(v, nums[k] || 0); showNums(); }).catch(() => asked.delete(k));
+}, 400);
 function total(){
   const num = v => parseInt(String(v || '').replace(/\D/g, ''), 10) || 0;
   for (const [id, n, start, at, label] of [['total', hits, site.dlbase, site.dlat, 'Total downloads'], ['visits', views, site.vbase, site.vat, 'Total visitors']]) {
@@ -221,21 +252,24 @@ function total(){
     $(id).innerHTML = `<b>${(base + added).toLocaleString('en-US')}</b>${label}`;
   }
 }
-const count = (op, key = 'downloads') => fetch(`https://abacus.jasoncameron.dev/${op}/felixmodder67-flxmods/${key}`, {cache:'no-store', keepalive:true})
+const api = (op, key) => fetch(`https://abacus.jasoncameron.dev/${op}/felixmodder67-flxmods/${key}`, {cache:'no-store', keepalive:true})
   .then(r => r.ok ? r.json() : op === 'get' && r.status === 404 ? {value:0} : Promise.reject())
-  .then(d => { if (key === 'visits') { views = d.value; if (op === 'hit') try { localStorage.setItem('flxVisited', '1'); } catch {} } else hits = d.value; total(); }).catch(() => {});
+  .then(d => d.value);
+const count = (op, key = 'downloads') => api(op, key)
+  .then(value => { if (key === 'visits') { views = value; if (op === 'hit') try { localStorage.setItem('flxVisited', '1'); } catch {} } else hits = value; total(); }).catch(() => {});
 const counted = new Set();
 $('page').addEventListener('click', e => {
   const a = e.target.closest('.dl a');
   if (!a || a.href.includes('play.google.com') || counted.has(a.href)) return;
-  const href = a.href;
+  const href = a.href, k = a.dataset.k;
+  const bump = () => { count('hit'); if (k) api('hit', k).then(v => { nums[k] = v; showNums(); }).catch(() => {}); };
   let left = 0, timer;
   counted.add(href);
   // bibilangin lang kung nakaalis sa website at 9 seconds pataas bago bumalik
   const stop = () => { clearTimeout(timer); clearTimeout(giveUp); document.removeEventListener('visibilitychange', watch); };
   const watch = () => {
-    if (document.hidden) { left = Date.now(); timer = setTimeout(() => { stop(); count('hit'); }, 9000); }
-    else if (left) { stop(); if (Date.now() - left >= 9000) count('hit'); else counted.delete(href); }
+    if (document.hidden) { left = Date.now(); timer = setTimeout(() => { stop(); bump(); }, 9000); }
+    else if (left) { stop(); if (Date.now() - left >= 9000) bump(); else counted.delete(href); }
   };
   // hindi nagbukas ang link: huwag bilangin
   const giveUp = setTimeout(() => { if (!left) { stop(); counted.delete(href); } }, 5000);
@@ -265,6 +299,8 @@ function route(){
     `<h2>Features</h2><ul>${m.features.map(f => `<li>${f}</li>`).join('')}</ul>` +
     (!isOther(m) ? '<h2>Requirements</h2><p data-t="requirements"></p>' : m.req ? `<h2>Requirements</h2><p>${m.req}</p>` : '');
   paint();
+  showNums();
+  if (m) askIn($('page'), true);
   const t = !m && h && $(h);
   if (t) t.scrollIntoView(); else scrollTo(0,0);
 }
@@ -276,6 +312,7 @@ fetch('site.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.rejec
 const clean = v => Array.isArray(v) ? v.map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k, clean(x)])) : String(v ?? '').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 fetch('mods.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
   mods = data.map(m => Object.fromEntries(Object.entries(m).map(([k,v]) => [k, clean(v)])));
+  mods.forEach(m => linksOf(m).forEach((l, i) => fixed.set(dlKey(m, i), l)));
   list(); route();
 }).catch(() => { list(); route(); });
 </script>

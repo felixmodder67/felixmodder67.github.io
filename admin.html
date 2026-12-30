@@ -52,6 +52,15 @@ const getHits = (key = 'downloads') => fetch(`https://abacus.jasoncameron.dev/ge
   .then(r => r.ok ? r.json() : r.status === 404 ? {value:0} : Promise.reject())
   .then(d => d.value)
   .catch(() => { throw new Error('Could not read the counter. Try again.'); });
+const dlKey = (m, i) => `dl-${m.id}`.slice(0, 60) + '-' + i; // kapareho ng nasa index.html
+async function showCount(m, l, el) {
+  const i = m.links.filter(x => (x.url || '').trim()).indexOf(l);
+  if (!m.id || i < 0 || l.url.includes('play.google.com')) return;
+  try {
+    const h = await getHits(dlKey(m, i));
+    el.placeholder = `Current: ${/\d/.test(l.base || '') ? num(l.base) + Math.max(0, h - num(l.at)) : h}`;
+  } catch {}
+}
 try { saved = JSON.parse(localStorage.getItem('flx') || '{}'); } catch {}
 const host = location.hostname;
 const folder = location.pathname.split('/').find(p => p && p !== 'admin' && !p.endsWith('.html'));
@@ -156,7 +165,7 @@ function draw(open) {
     const field = (title, el, on) => { const l = make('label'); l.textContent = title; el.oninput = on; l.append(el); d.append(l); };
     const text = (title, k) => { const el = make('input'); el.value = m[k] || ''; field(title, el, () => m[k] = el.value); };
     text('Name', 'name'); text('Short description', 'desc');
-    const cat = make('select'); for (const c of ['MODPACK', 'PLUGIN', 'CLEO', '3D MODELS']) cat.add(new Option(c));
+    const cat = make('select'); for (const c of ['MODPACK', 'PLUGIN', 'CLEO', '3D MODELS', 'APPLICATION']) cat.add(new Option(c));
     cat.value = m.cat || 'PLUGIN';
     field('Category (GTA SA only)', cat, () => m.cat = cat.value);
     const sec = make('select'); sec.add(new Option('GTA SA', 'sa')); sec.add(new Option('Other games', 'other'));
@@ -180,6 +189,8 @@ function draw(open) {
         const f = make('fieldset');
         const input = (title, k) => { const lab = make('label'); lab.textContent = title; const el = make('input'); el.value = l[k] || ''; el.oninput = () => l[k] = el.value; lab.append(el); f.append(lab); };
         input(`Caption ${j + 1}`, 'label'); input('Download link', 'url');
+        const cl = make('label'), count = make('input'); cl.textContent = 'Download count (blank = no change)';
+        count.inputMode = 'numeric'; count.value = l.set || ''; count.oninput = () => l.set = count.value; cl.append(count); f.append(cl);
         const rm = make('button'); rm.className = 'red'; rm.textContent = 'Remove link';
         rm.onclick = () => { m.links.splice(j, 1); rows(); };
         f.append(rm); box.append(f);
@@ -189,6 +200,7 @@ function draw(open) {
       box.append(more);
     };
     rows(); d.append(box);
+    d.addEventListener('toggle', () => { if (d.open) box.querySelectorAll('fieldset').forEach((f, j) => showCount(m, m.links[j], f.querySelector('[inputmode]'))); });
     text('YouTube video link', 'video');
     const pic = make('input'); pic.type = 'file'; pic.accept = 'image/*';
     const shape = make('select'); shape.add(new Option('Wide (16:9)', 'wide')); shape.add(new Option('Square (1:1)', 'square'));
@@ -240,8 +252,12 @@ $('save').onclick = async () => {
         m.id = id;
       }
       m.features = (m.features || []).map(f => f.trim()).filter(Boolean);
-      m.links = (m.links || []).map(l => ({label: (l.label || '').trim(), url: (l.url || '').trim()})).filter(l => l.url);
+      m.links = (m.links || []).map(l => ({...l, label: (l.label || '').trim(), url: (l.url || '').trim()})).filter(l => l.url);
       m.link = m.links[0]?.url || '';
+      for (const [j, l] of m.links.entries()) {
+        if (/\d/.test(l.set || '')) { l.at = await getHits(dlKey(m, j)); l.base = String(num(l.set)); }
+        delete l.set;
+      }
       if (m.photo) {
         const name = `${m.id}-${Date.now()}.jpg`;
         await gh(`/contents/${name}`, {message: `Add ${name}`, content: m.photo});
