@@ -189,8 +189,10 @@ function draw(open) {
         const f = make('fieldset');
         const input = (title, k) => { const lab = make('label'); lab.textContent = title; const el = make('input'); el.value = l[k] || ''; el.oninput = () => l[k] = el.value; lab.append(el); f.append(lab); };
         input(`Caption ${j + 1}`, 'label'); input('Download link', 'url');
-        const cl = make('label'), count = make('input'); cl.textContent = 'Download count (blank = no change)';
-        count.inputMode = 'numeric'; count.value = l.set || ''; count.oninput = () => l.set = count.value; cl.append(count); f.append(cl);
+        const sl = make('label'), on = make('input'); sl.textContent = 'Show download count '; on.type = 'checkbox'; on.checked = !!l.show;
+        on.onchange = () => { if (on.checked) l.show = true; else delete l.show; }; sl.append(on); f.append(sl);
+        const cl = make('label'), count = make('input'); cl.textContent = 'Download count (optional, blank = no change)';
+        count.inputMode = 'numeric'; count.value = l.set || ''; count.oninput = () => { l.set = count.value; if (count.value) { l.show = true; on.checked = true; } }; cl.append(count); f.append(cl);
         const rm = make('button'); rm.className = 'red'; rm.textContent = 'Remove link';
         rm.onclick = () => { m.links.splice(j, 1); rows(); };
         f.append(rm); box.append(f);

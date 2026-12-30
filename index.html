@@ -186,7 +186,7 @@ const dates = m => {
 const linksOf = m => (m.links?.length ? m.links : [{url: m.link}]).filter(l => l.url);
 const dlKey = (m, i) => `dl-${m.id}`.slice(0, 60) + '-' + i;
 const keyFor = (m, l, i) => l.url.includes('play.google.com') ? '' : dlKey(m, i);
-const keysOf = m => isUp(m) ? [] : linksOf(m).map((l, i) => keyFor(m, l, i)).filter(Boolean);
+const keysOf = m => isUp(m) ? [] : linksOf(m).map((l, i) => l.show ? keyFor(m, l, i) : '').filter(Boolean);
 const tally = keys => keys.length ? `<p class="date" data-n="${keys.join(' ')}">⬇ … downloads</p>` : '';
 const card = m => `<a class="card" href="#${m.id}">${cover(m)}<div><h3>${m.name}</h3><p>${m.desc}</p>${isOther(m) ? `<p class="date">Game: ${gameOf(m)}${m.creator ? '<br>By ' + m.creator : ''}</p>` : ''}<p class="date">${dates(m)}</p>${tally(keysOf(m))}</div></a>`;
 function list(){
@@ -208,7 +208,7 @@ function list(){
 function downloads(m){
   if (isUp(m)) return '<span class="btn soon">Download coming soon</span>';
   const links = linksOf(m);
-  return links.length ? `<div class="dl">${links.map((l, i) => { const k = keyFor(m, l, i); return `<a class="btn" data-k="${k}" href="${l.url}" target="_blank" rel="noopener">${l.label || 'Download on ModsFire'}</a>${tally(k ? [k] : [])}`; }).join('')}</div>` : '<span class="btn soon">Download coming soon</span>';
+  return links.length ? `<div class="dl">${links.map((l, i) => { const k = keyFor(m, l, i); return `<a class="btn" data-k="${k}" href="${l.url}" target="_blank" rel="noopener">${l.label || 'Download on ModsFire'}</a>${tally(k && l.show ? [k] : [])}`; }).join('')}</div>` : '<span class="btn soon">Download coming soon</span>';
 }
 const channel = 'https://youtube.com/@felixmodder67';
 function video(m){
