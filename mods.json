@@ -398,20 +398,49 @@
   "updated": "2026-12-25T14:04:31.914Z"
  },
  {
-  "cat": "PLUGIN",
+  "cat": "APPLICATION",
   "id": "gtaphjobsimflx-v1-1-0",
-  "name": "[⚒️] GTA PINAS JOB v1.5.2 (JAN 1 AT 12:00 AM RELEASE) ",
+  "name": "GTA PINAS JOB v1.5.2 (RELEASE) ",
   "desc": "JOB SIMULATOR BUT ON GTA SA WORLD 🔥",
   "features": [
-   "⚒️SOON"
+   "Introducing GTA PINAS JOB — isang GTA San Andreas Mobile mod kung saan hindi lang ikaw ang bida, kundi ikaw mismo ang magtatrabaho at mamumuhay bilang isang Pinoy!",
+   "🚍 Jeepney Driver",
+   "🛺 Tricycle Driver",
+   "🚌 Bus Driver",
+   "🏍️ Angkas Rider",
+   "📦 Delivery Rider",
+   "🚒 Fire Fighter",
+   "🚑 Paramedic",
+   "🚐 UV Express Driver",
+   "🔥 CREATE YOUR OWN ROUTE!",
+   "💰 EARN MONEY AND SAVE IN THE BANK!",
+   "⛽ REFUEL AND REPAIR YOUR VEHICLE!",
+   "🚦 TRAFFIC VIOLATIONS & PENALTIES!",
+   "🤯 EVEN NPCs CAN PICK UP AND TRANSPORT PASSENGERS!",
+   "Hindi lang basta driving simulator... EXPERIENCE A WHOLE NEW WAY OF LIVING IN GTA SAN ANDREAS!",
+   "Developed by: FELIX MODDER"
   ],
-  "link": "",
+  "link": "https://modsfire.com/PHA8YdZjkOKmVlM",
   "video": "https://youtu.be/phoG3_q2KIo?si=-cxnaZfLR4qpfFnA",
   "img": "gtaphjobsimflx-v1-1-0-1798597458276.jpg",
-  "links": [],
-  "upcoming": true,
-  "added": "2026-12-24T07:54:58.453Z",
-  "updated": "2026-12-30T02:27:59.439Z",
+  "links": [
+   {
+    "label": "DOWNLOAD 32BIT GTA PINAS JOB",
+    "url": "https://modsfire.com/PHA8YdZjkOKmVlM",
+    "show": true,
+    "at": 0,
+    "base": "1"
+   },
+   {
+    "label": "DOWNLOAD 64BIT GTA PINAS JOB",
+    "url": "https://modsfire.com/ztiNgvN07zsmcBw",
+    "show": true,
+    "at": 0,
+    "base": "1"
+   }
+  ],
+  "upcoming": false,
+  "added": "2026-12-31T15:45:05.830Z",
   "shape": "square"
  },
  {
